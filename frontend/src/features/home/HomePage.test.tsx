@@ -239,16 +239,14 @@ describe('HomePage', () => {
       ).toBeInTheDocument()
     })
 
-    it('oferece o espaço livre da vitrine quando ninguém pagou destaque', async () => {
+    it('sem pagantes, esconde a vitrine e deixa só o convite para destacar', async () => {
       vi.stubGlobal('fetch', apiCom([anuncio], 2))
 
       renderPagina()
 
-      const vitrine = await screen.findByRole('region', {
-        name: 'Sobra de obra de um é material bom para outro.',
-      })
-      expect(within(vitrine).getByText('Este espaço está livre')).toBeInTheDocument()
-      expect(within(vitrine).getByRole('button', { name: 'Colocar meu anúncio aqui' })).toBeInTheDocument()
+      const convite = await screen.findByRole('complementary', { name: 'Destacar um anúncio seu' })
+      expect(within(convite).getByRole('button', { name: 'Destacar um anúncio' })).toBeInTheDocument()
+      expect(screen.queryByRole('region', { name: 'Vitrine em destaque' })).not.toBeInTheDocument()
     })
 
     it('na busca filtrada mantém os pagantes na grade, com o selo', async () => {
