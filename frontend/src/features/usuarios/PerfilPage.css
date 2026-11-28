@@ -1,5 +1,5 @@
 .profile-page {
-  max-width: 1280px;
+  max-width: var(--largura-pagina);
   margin: 0 auto;
   padding: 28px clamp(20px, 4vw, 40px) 72px;
 }
@@ -14,7 +14,7 @@
 .profile-card {
   overflow: hidden;
   border: 1px solid var(--prumo);
-  border-radius: 8px;
+  border-radius: var(--raio);
   background: #fff;
 }
 
@@ -42,10 +42,10 @@
   height: 76px;
   align-items: center;
   justify-content: center;
-  border-radius: 8px;
+  border-radius: var(--raio);
   color: #fff;
   background: var(--grafite);
-  font-size: 28px;
+  font-size: var(--texto-4xl);
   font-weight: 800;
   font-variation-settings: 'wdth' 80;
 }
@@ -63,7 +63,7 @@
 .profile-desde {
   margin: 0;
   color: var(--cinza-texto);
-  font-size: 14px;
+  font-size: var(--texto-md);
   font-weight: 500;
 }
 
@@ -86,7 +86,7 @@
 .profile-stat strong {
   display: block;
   margin-bottom: 2px;
-  font-size: 28px;
+  font-size: var(--texto-4xl);
   font-weight: 800;
   font-variation-settings: 'wdth' 80;
   line-height: 1;
@@ -94,14 +94,14 @@
 
 .profile-stat span {
   color: var(--cinza-texto);
-  font-size: 13.5px;
+  font-size: var(--texto-md);
   font-weight: 500;
 }
 
 .profile-corpo h2 {
   margin: 30px 0 12px;
   color: var(--grafite);
-  font-size: 18px;
+  font-size: var(--texto-xl);
   font-weight: 800;
 }
 
@@ -121,13 +121,13 @@
 .profile-dado-label {
   margin: 0 0 2px;
   color: var(--cinza-texto);
-  font-size: 13px;
+  font-size: var(--texto-sm);
   font-weight: 500;
 }
 
 .profile-dado-valor {
   margin: 0;
-  font-size: 16px;
+  font-size: var(--texto-lg);
   font-weight: 600;
 }
 
@@ -156,7 +156,7 @@
   padding: 10px 0;
   border-bottom: 3px solid transparent;
   color: var(--cinza-texto-forte);
-  font-size: 15px;
+  font-size: var(--texto-base);
   font-weight: 600;
   text-decoration: none;
 }
@@ -173,7 +173,7 @@
 
 .home-profile-link {
   padding: 10px 14px;
-  border-radius: 8px;
+  border-radius: var(--raio);
   color: var(--grafite);
   font-weight: 700;
   text-decoration: none;
@@ -186,7 +186,7 @@
 .account-aside {
   padding: 28px;
   border: 1px solid var(--cinza-borda);
-  border-radius: 10px;
+  border-radius: var(--raio-lg);
   background: #fff;
 }
 
@@ -239,10 +239,10 @@
 }
 .account-success {
   padding: 14px 18px;
-  border: 1px solid #b8ddc9;
-  border-radius: 8px;
-  color: #1b6043;
-  background: #effaf4;
+  border: 1px solid var(--sucesso-borda);
+  border-radius: var(--raio);
+  color: var(--sucesso-texto);
+  background: var(--sucesso-fundo);
 }
 .account-form-grid,
 .account-addresses {
@@ -258,7 +258,7 @@
   width: 100%;
   padding: 12px;
   border: 1px solid var(--cinza-borda);
-  border-radius: 8px;
+  border-radius: var(--raio);
   background: var(--cinza-fundo-input);
   color: var(--azul-marinho);
 }
@@ -294,6 +294,6 @@
   }
   .home-profile-link {
     padding-inline: 8px;
-    font-size: 12px;
+    font-size: var(--texto-xs);
   }
 }

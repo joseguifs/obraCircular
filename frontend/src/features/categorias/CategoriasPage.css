@@ -18,7 +18,7 @@
 .cat-form-title {
   margin: 0 0 22px;
   font-family: var(--fonte-corpo);
-  font-size: 27px;
+  font-size: var(--texto-4xl);
 }
 
 .cat-field {
@@ -41,10 +41,10 @@
   margin-bottom: 18px;
   padding: 14px 16px;
   border: 1px solid var(--azul-suave-borda);
-  border-radius: 8px;
+  border-radius: var(--raio);
   color: var(--azul-escuro);
   background: var(--azul-suave-bg);
-  font-size: 13px;
+  font-size: var(--texto-sm);
   font-weight: 700;
 }
 
@@ -89,7 +89,7 @@
   margin: 0;
   color: var(--azul-marinho);
   font-family: var(--fonte-corpo);
-  font-size: 20px;
+  font-size: var(--texto-2xl);
 }
 
 .cat-item-main p {
@@ -101,14 +101,14 @@
 
 .cat-item-main small {
   color: var(--cinza-icone);
-  font-size: 12px;
+  font-size: var(--texto-xs);
   font-weight: 700;
 }
 
 .cat-badge {
   padding: 4px 10px;
-  border-radius: 10px;
-  font-size: 11px;
+  border-radius: var(--raio-lg);
+  font-size: var(--texto-2xs);
   font-weight: 800;
 }
 
@@ -131,7 +131,7 @@
   padding-top: 18px;
   border-top: 1px solid var(--cinza-linha);
   color: var(--cinza-texto);
-  font-size: 13px;
+  font-size: var(--texto-sm);
   font-weight: 700;
 }
 

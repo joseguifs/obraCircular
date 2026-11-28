@@ -59,6 +59,58 @@
   --cinza-acinzentado-2: #98a0aa;
   --fundo-pagina: var(--concreto);
   --fundo-grade: #d9dad6;
+
+  /* Estados (semântico): uma única família por significado, em todas as telas.
+     Texto sobre o respectivo fundo passa de 7:1 (WCAG AAA). */
+  --sucesso: var(--verde-obra);
+  --sucesso-texto: #1d5c37;
+  --sucesso-fundo: #e8f4ec;
+  --sucesso-borda: #b9dcc7;
+  --alerta: #d08a00;
+  --alerta-texto: #6b4700;
+  --alerta-fundo: #fff8e6;
+  --alerta-borda: #e9d38c;
+  --erro: var(--vermelho);
+  --erro-texto: #8f2a19;
+  --erro-fundo: #fbefec;
+  --erro-borda: #efc2b9;
+  --neutro-fundo: #eef1f4;
+
+  /* Escala tipográfica: 12 degraus no lugar de 30 tamanhos soltos (inclusive meios
+     pixels). Títulos fluidos continuam com clamp() nas próprias páginas. */
+  --texto-2xs: 11px;
+  --texto-xs: 12px;
+  --texto-sm: 13px;
+  --texto-md: 14px;
+  --texto-base: 15px;
+  --texto-lg: 16px;
+  --texto-xl: 18px;
+  --texto-2xl: 20px;
+  --texto-3xl: 24px;
+  --texto-4xl: 28px;
+  --texto-5xl: 32px;
+  --texto-6xl: 40px;
+
+  /* Raios: 4 degraus no lugar de 11 valores soltos. */
+  --raio-xs: 4px;
+  --raio-sm: 6px;
+  --raio: 8px;
+  --raio-lg: 10px;
+  --raio-pilula: 999px;
+
+  /* Largura máxima do conteúdo: a mesma do cabeçalho, para tudo alinhar com o logo. */
+  --largura-pagina: 1400px;
+
+  /* Elevação: sombras tingidas de grafite, nunca preto puro. */
+  --sombra-cartao: 0 14px 36px rgba(27, 36, 48, 0.06);
+  --sombra-flutuante: 0 18px 40px -28px rgba(27, 36, 48, 0.7);
+  --sombra-modal: 0 24px 60px rgba(27, 36, 48, 0.1);
+  --anel-foco-suave: 0 0 0 3px rgba(30, 79, 160, 0.12);
+
+  /* Véu escuro sobre fotos (legendas, botões e diálogos). */
+  --veu-forte: rgba(27, 36, 48, 0.86);
+  --veu: rgba(27, 36, 48, 0.72);
+  --veu-dialogo: rgba(27, 36, 48, 0.55);
 }
 
 * {

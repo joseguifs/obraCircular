@@ -11,7 +11,7 @@
 .payment-card {
   padding: clamp(22px, 4vw, 36px);
   border: 1px solid var(--prumo);
-  border-radius: 8px;
+  border-radius: var(--raio);
   background: #fff;
 }
 
@@ -25,7 +25,7 @@
 }
 
 .payment-card h2 {
-  font-size: 20px;
+  font-size: var(--texto-2xl);
   font-weight: 800;
 }
 
@@ -38,17 +38,17 @@
 .payment-status {
   padding: 12px 14px;
   border-left: 4px solid var(--planta);
-  border-radius: 4px;
+  border-radius: var(--raio-xs);
   background: var(--planta-suave);
 }
 
 .payment-success {
   padding: 12px 14px;
   border-left: 4px solid var(--verde-obra);
-  border-radius: 4px;
-  color: #1d5c37 !important;
-  background: #e8f4ec;
-  font-size: 14px;
+  border-radius: var(--raio-xs);
+  color: var(--sucesso-texto) !important;
+  background: var(--sucesso-fundo);
+  font-size: var(--texto-md);
   font-weight: 600;
 }
 
@@ -62,8 +62,8 @@
 .payment-danger-button {
   min-height: 46px;
   padding: 0 20px;
-  border: 1.5px solid #dba196;
-  border-radius: 8px;
+  border: 1.5px solid var(--erro-borda);
+  border-radius: var(--raio);
   color: var(--vermelho);
   background: #fff;
   cursor: pointer;
@@ -72,7 +72,7 @@
 
 .payment-danger-button:hover:not(:disabled) {
   border-color: var(--vermelho);
-  background: #fbefec;
+  background: var(--erro-fundo);
 }
 
 .payment-danger-button:disabled {
@@ -134,7 +134,7 @@
   width: 64px;
   height: 48px;
   overflow: hidden;
-  border-radius: 6px;
+  border-radius: var(--raio-sm);
   background: linear-gradient(140deg, #3e4854, #222a33);
 }
 
@@ -148,19 +148,19 @@
 
 .payment-order-id strong {
   overflow: hidden;
-  font-size: 16px;
+  font-size: var(--texto-lg);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .payment-order-id span {
   color: var(--cinza-texto);
-  font-size: 13.5px;
+  font-size: var(--texto-md);
 }
 
 .payment-order-valor {
   min-width: 110px;
-  font-size: 18px;
+  font-size: var(--texto-xl);
   font-weight: 800;
   text-align: right;
 }
@@ -172,8 +172,8 @@
   gap: 7px;
   width: fit-content;
   padding: 4px 10px;
-  border-radius: 4px;
-  font-size: 13px;
+  border-radius: var(--raio-xs);
+  font-size: var(--texto-sm);
   font-weight: 700;
   white-space: nowrap;
 }
@@ -192,13 +192,13 @@
 }
 
 .status-chip--ok {
-  color: #1d5c37;
-  background: #e3f1e8;
+  color: var(--sucesso-texto);
+  background: var(--sucesso-fundo);
 }
 
 .status-chip--atencao {
-  color: #8f2a19;
-  background: #f8e5e1;
+  color: var(--erro-texto);
+  background: var(--erro-fundo);
 }
 
 .status-chip--neutro {
@@ -234,7 +234,7 @@
   display: grid;
   gap: 6px;
   color: var(--cinza-texto-forte);
-  font-size: 13px;
+  font-size: var(--texto-sm);
   font-weight: 700;
 }
 
@@ -244,10 +244,10 @@
   min-height: 46px;
   padding: 0 12px;
   border: 1.5px solid var(--prumo);
-  border-radius: 8px;
+  border-radius: var(--raio);
   color: var(--grafite);
   background: #fff;
-  font-size: 15px;
+  font-size: var(--texto-base);
 }
 
 .checkout-form input:focus,
@@ -261,10 +261,10 @@
   margin-top: 24px;
   padding: 20px;
   border: 1px solid var(--prumo);
-  border-radius: 8px;
+  border-radius: var(--raio);
   overflow-wrap: anywhere;
 }
 
-.delivery-panel h2 { margin-top: 0; font-size: 20px; }
-.delivery-pin { display: block; margin: 8px 0; font-size: 32px; letter-spacing: 0.2em; color: var(--azul-marinho); }
+.delivery-panel h2 { margin-top: 0; font-size: var(--texto-2xl); }
+.delivery-pin { display: block; margin: 8px 0; font-size: var(--texto-5xl); letter-spacing: 0.2em; color: var(--azul-marinho); }
 .delivery-sales-list { padding: 0; list-style: none; }

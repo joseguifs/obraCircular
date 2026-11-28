@@ -16,7 +16,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 12px 24px;
-  max-width: 1400px;
+  max-width: var(--largura-pagina);
   min-height: 64px;
   margin: 0 auto;
   padding: 10px clamp(20px, 4vw, 40px);
@@ -49,7 +49,7 @@
   padding: 0 12px;
   border-bottom: 3px solid transparent;
   color: var(--cinza-acinzentado-1);
-  font-size: 14px;
+  font-size: var(--texto-md);
   font-weight: 600;
   text-decoration: none;
 }
@@ -78,7 +78,7 @@
   height: 42px;
   padding: 0 14px;
   border: 1.5px solid transparent;
-  border-radius: 8px;
+  border-radius: var(--raio);
   background: rgba(255, 255, 255, 0.1);
 }
 
@@ -104,7 +104,7 @@
   outline: none;
   color: #fff;
   background: transparent;
-  font-size: 14px;
+  font-size: var(--texto-md);
   font-weight: 500;
 }
 
@@ -121,31 +121,6 @@
   margin-left: auto;
 }
 
-.app-icon-button {
-  display: flex;
-  width: 42px;
-  height: 42px;
-  align-items: center;
-  justify-content: center;
-  border: 0;
-  border-radius: 8px;
-  background: transparent;
-}
-
-.app-icon-button:hover {
-  background: rgba(255, 255, 255, 0.1);
-}
-
-.app-icon-button svg {
-  width: 19px;
-  height: 19px;
-  fill: none;
-  stroke: #d9dee5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 1.8;
-}
-
 .app-button-primary {
   display: flex;
   align-items: center;
@@ -153,10 +128,10 @@
   height: 42px;
   padding: 0 16px;
   border: none;
-  border-radius: 8px;
+  border-radius: var(--raio);
   color: var(--grafite);
   background: #fff;
-  font-size: 14px;
+  font-size: var(--texto-md);
   font-weight: 700;
   text-decoration: none;
 }
@@ -181,7 +156,7 @@
   height: 42px;
   padding: 0 8px 0 5px;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--raio);
   background: transparent;
   text-decoration: none;
 }
@@ -197,10 +172,10 @@
   height: 32px;
   align-items: center;
   justify-content: center;
-  border-radius: 6px;
+  border-radius: var(--raio-sm);
   color: var(--grafite);
   background: var(--azul-texto-claro);
-  font-size: 12.5px;
+  font-size: var(--texto-sm);
   font-weight: 800;
 }
 
