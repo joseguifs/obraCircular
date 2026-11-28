@@ -150,37 +150,50 @@ function RedefinirSenhaRoute() {
   )
 }
 
+/** Título da aba por rota: vence o primeiro padrão que casar (do mais específico ao geral). */
+const TITULOS: ReadonlyArray<readonly [string | RegExp, string]> = [
+  ['/login', 'Entrar'],
+  ['/cadastro', 'Crie sua conta'],
+  ['/esqueci-senha', 'Recuperar senha'],
+  ['/redefinir-senha', 'Redefinir senha'],
+  ['/', 'Início'],
+  ['/home', 'Início'],
+  ['/perfil', 'Meu perfil'],
+  ['/perfil/enderecos', 'Meus endereços'],
+  ['/perfil/mercado-pago', 'Mercado Pago'],
+  ['/admin', 'Administração'],
+  ['/admin/anuncios', 'Anúncios · Administração'],
+  ['/admin/usuarios', 'Usuários · Administração'],
+  ['/admin/contestacoes', 'Contestações · Administração'],
+  ['/admin/repasses', 'Repasses · Administração'],
+  ['/admin/categorias', 'Categorias · Administração'],
+  ['/categorias', 'Categorias · Administração'],
+  ['/pagamento/retorno', 'Pagamento'],
+  ['/pedidos', 'Meus pedidos'],
+  ['/vendas', 'Minhas vendas'],
+  ['/perguntas', 'Perguntas'],
+  ['/testes/contestacao', 'Testar contestação'],
+  [/^\/pedidos\/[^/]+\/contestacoes$/, 'Contestação do pedido'],
+  [/^\/pedidos\//, 'Pedido'],
+  ['/anuncios/novo', 'Publicar anúncio'],
+  ['/anuncios/meus', 'Meus anúncios'],
+  [/^\/anuncios\/[^/]+\/publicado$/, 'Anúncio publicado'],
+  // A página de detalhe troca pelo título do anúncio assim que ele carrega.
+  [/^\/anuncios\/[^/]+$/, 'Anúncio'],
+]
+
+function tituloDaRota(pathname: string): string {
+  const encontrado = TITULOS.find(([padrao]) =>
+    typeof padrao === 'string' ? padrao === pathname : padrao.test(pathname),
+  )
+  return encontrado?.[1] ?? 'Página não encontrada'
+}
+
 function AtualizarTitulo() {
   const { pathname } = useLocation()
 
   useEffect(() => {
-    if (pathname === '/login') document.title = 'Entrar | Obra Circular'
-    else if (pathname === '/cadastro') document.title = 'Crie sua conta | Obra Circular'
-    else if (pathname === '/esqueci-senha') document.title = 'Recuperar senha | Obra Circular'
-    else if (pathname === '/redefinir-senha') document.title = 'Redefinir senha | Obra Circular'
-    else if (pathname === '/home' || pathname === '/') document.title = 'Início | Obra Circular'
-    else if (pathname === '/perfil') document.title = 'Meu perfil | Obra Circular'
-    else if (pathname === '/perfil/enderecos') document.title = 'Meus endereços | Obra Circular'
-    else if (pathname === '/admin') document.title = 'Administração | Obra Circular'
-    else if (pathname === '/admin/anuncios') document.title = 'Anúncios · Administração | Obra Circular'
-    else if (pathname === '/admin/usuarios') document.title = 'Usuários · Administração | Obra Circular'
-    else if (pathname === '/admin/contestacoes') document.title = 'Contestações · Administração | Obra Circular'
-    else if (pathname === '/admin/repasses') document.title = 'Repasses · Administração | Obra Circular'
-    else if (pathname === '/admin/categorias' || pathname === '/categorias')
-      document.title = 'Categorias · Administração | Obra Circular'
-    else if (pathname === '/perfil/mercado-pago') document.title = 'Mercado Pago | Obra Circular'
-    else if (pathname === '/pagamento/retorno') document.title = 'Pagamento | Obra Circular'
-    else if (pathname === '/pedidos') document.title = 'Meus pedidos | Obra Circular'
-    else if (pathname === '/vendas') document.title = 'Minhas vendas | Obra Circular'
-    else if (pathname === '/perguntas') document.title = 'Perguntas | Obra Circular'
-    else if (pathname === '/testes/contestacao') document.title = 'Testar contestação | Obra Circular'
-    else if (/^\/pedidos\/[^/]+\/contestacoes$/.test(pathname)) document.title = 'Contestação do pedido | Obra Circular'
-    else if (pathname.startsWith('/pedidos/')) document.title = 'Pedido | Obra Circular'
-    else if (pathname === '/anuncios/novo') document.title = 'Publicar anúncio | Obra Circular'
-    else if (pathname === '/anuncios/meus') document.title = 'Meus anúncios | Obra Circular'
-    else if (/^\/anuncios\/[^/]+\/publicado$/.test(pathname)) document.title = 'Anúncio publicado | Obra Circular'
-    else if (/^\/anuncios\/[^/]+$/.test(pathname)) document.title = 'Anúncio | Obra Circular'
-    else document.title = 'Página não encontrada | Obra Circular'
+    document.title = `${tituloDaRota(pathname)} | Obra Circular`
   }, [pathname])
 
   return null
