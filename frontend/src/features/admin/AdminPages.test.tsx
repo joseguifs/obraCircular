@@ -198,7 +198,7 @@ describe('Administração', () => {
     expect(await screen.findByRole('heading', { name: 'Visão geral' })).toBeInTheDocument()
     const categorias = await screen.findByRole('region', { name: 'Categorias' })
     expect(within(categorias).getByText('3')).toBeInTheDocument()
-    expect(screen.getByText('1 administrador(es)')).toBeInTheDocument()
+    expect(screen.getByText('1 administrador')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Administração' })).toBeInTheDocument()
   })
 

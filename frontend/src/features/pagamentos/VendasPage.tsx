@@ -87,7 +87,7 @@ export function VendasPage() {
         <ul className="delivery-sales-list">
           {pedidos.map((pedido) => <li className="delivery-panel" key={pedido.id}>
             <h2>Pedido {pedido.id.slice(0, 8)}</h2>
-            <p><strong>{STATUS_PEDIDO[pedido.status]}</strong> · {pedido.quantidade} unidade(s) · {formatarMoeda(pedido.valor_total)}</p>
+            <p><strong>{STATUS_PEDIDO[pedido.status]}</strong> · {pedido.quantidade} {pedido.quantidade === 1 ? 'unidade' : 'unidades'} · {formatarMoeda(pedido.valor_total)}</p>
             <Link to={`/anuncios/${pedido.anuncio_id}`}>Ver anúncio</Link>
             {pedido.entrega?.confirmado_em && <p>Entrega confirmada em {formatarDataHora(pedido.entrega.confirmado_em)}.</p>}
             {pedido.entrega?.prazo_contestacao_em && <p>Prazo de contestação: {formatarDataHora(pedido.entrega.prazo_contestacao_em)}.</p>}

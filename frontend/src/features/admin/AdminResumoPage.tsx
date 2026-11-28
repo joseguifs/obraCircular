@@ -54,7 +54,7 @@ export function AdminResumoPage() {
             para="/admin/usuarios"
             contagem={resumo.usuarios}
             rotulos={ROTULOS_STATUS_USUARIO}
-            extra={`${resumo.administradores} administrador(es)`}
+            extra={`${resumo.administradores} ${resumo.administradores === 1 ? 'administrador' : 'administradores'}`}
           />
           <CartaoResumo
             titulo="Categorias"
