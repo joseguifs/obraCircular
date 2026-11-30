@@ -230,3 +230,116 @@ async def test_encerra_e_exclui_anuncio(client: AsyncClient, db_session: AsyncSe
     excluido = next(i for i in com_excluidos.json()["items"] if i["id"] == anuncio_id)
     assert excluido["deletado_em"] is not None
     assert repeticao.status_code == 404
+
+
+async def test_admin_ajusta_dados_do_anuncio(client: AsyncClient, db_session: AsyncSession) -> None:
+    _, headers = await _criar_admin(client, db_session)
+    vendedor_id = await _criar_usuario(client, "vendedor@example.com")
+    anuncio = await _criar_anuncio(db_session, vendedor_id)
+    nova_categoria = Categoria(nome=f"Categoria {uuid4().hex[:8]}")
+    db_session.add(nova_categoria)
+    await db_session.commit()
+
+    resposta = await client.patch(
+        f"/api/v1/admin/ads/{anuncio.id}",
+        json={
+            "titulo": "  Tijolos baianos 9 furos  ",
+            "descricao": "Sobra de obra, 300 unidades sem quebra",
+            "categoria_id": str(nova_categoria.id),
+            "preco": "99.90",
+            "quantidade": 0,
+        },
+        headers=headers,
+    )
+
+    assert resposta.status_code == 200, resposta.text
+    corpo = resposta.json()
+    assert corpo["titulo"] == "Tijolos baianos 9 furos"
+    assert corpo["descricao"] == "Sobra de obra, 300 unidades sem quebra"
+    assert corpo["categoria_id"] == str(nova_categoria.id)
+    assert Decimal(corpo["preco"]) == Decimal("99.90")
+    assert corpo["status"] == AnuncioStatus.ESGOTADO
+
+    reposicao = await client.patch(
+        f"/api/v1/admin/ads/{anuncio.id}", json={"quantidade": 5}, headers=headers
+    )
+    assert reposicao.json()["status"] == AnuncioStatus.ATIVO
+
+
+async def test_admin_ajusta_anuncio_de_vendedor_bloqueado(
+    client: AsyncClient, db_session: AsyncSession
+) -> None:
+    _, headers = await _criar_admin(client, db_session)
+    vendedor_id = await _criar_usuario(client, "vendedor@example.com")
+    anuncio_id = (await _criar_anuncio(db_session, vendedor_id)).id
+    bloqueio = await client.patch(
+        f"/api/v1/admin/users/{vendedor_id}/status", json={"status": "BLOQUEADO"}, headers=headers
+    )
+    assert bloqueio.status_code == 200
+
+    resposta = await client.patch(
+        f"/api/v1/admin/ads/{anuncio_id}", json={"titulo": "Título corrigido"}, headers=headers
+    )
+
+    assert resposta.status_code == 200
+    assert resposta.json()["titulo"] == "Título corrigido"
+
+
+async def test_admin_nao_ajusta_com_dados_invalidos(
+    client: AsyncClient, db_session: AsyncSession
+) -> None:
+    _, headers = await _criar_admin(client, db_session)
+    vendedor_id = await _criar_usuario(client, "vendedor@example.com")
+    anuncio = await _criar_anuncio(db_session, vendedor_id)
+    inativa = Categoria(nome=f"Categoria {uuid4().hex[:8]}", status="INATIVA")
+    db_session.add(inativa)
+    await db_session.commit()
+    # As respostas de erro desfazem a transação e expiram os objetos da sessão.
+    url = f"/api/v1/admin/ads/{anuncio.id}"
+    inativa_id = str(inativa.id)
+
+    vazio = await client.patch(url, json={}, headers=headers)
+    nulo = await client.patch(url, json={"titulo": None}, headers=headers)
+    endereco = await client.patch(url, json={"endereco_id": str(uuid4())}, headers=headers)
+    categoria = await client.patch(url, json={"categoria_id": inativa_id}, headers=headers)
+    inexistente = await client.patch(
+        f"/api/v1/admin/ads/{uuid4()}", json={"titulo": "Qualquer"}, headers=headers
+    )
+
+    assert vazio.status_code == 422
+    assert nulo.status_code == 422
+    assert endereco.status_code == 422
+    assert categoria.status_code == 400
+    assert categoria.json()["code"] == "CATEGORY_NOT_ACTIVE"
+    assert inexistente.status_code == 404
+
+
+async def test_somente_admin_ajusta_anuncio(client: AsyncClient, db_session: AsyncSession) -> None:
+    vendedor_id = await _criar_usuario(client, "vendedor@example.com")
+    anuncio = await _criar_anuncio(db_session, vendedor_id)
+    headers = await _headers(client, "vendedor@example.com")
+
+    resposta = await client.patch(
+        f"/api/v1/admin/ads/{anuncio.id}", json={"titulo": "Tentativa"}, headers=headers
+    )
+
+    assert resposta.status_code == 403
+
+
+async def test_admin_corrige_anuncio_encerrado_sem_reativar(
+    client: AsyncClient, db_session: AsyncSession
+) -> None:
+    _, headers = await _criar_admin(client, db_session)
+    vendedor_id = await _criar_usuario(client, "vendedor@example.com")
+    anuncio_id = (await _criar_anuncio(db_session, vendedor_id)).id
+    await client.post(f"/api/v1/admin/ads/{anuncio_id}/close", headers=headers)
+
+    resposta = await client.patch(
+        f"/api/v1/admin/ads/{anuncio_id}",
+        json={"titulo": "Título moderado", "quantidade": 3},
+        headers=headers,
+    )
+
+    assert resposta.status_code == 200
+    assert resposta.json()["titulo"] == "Título moderado"
+    assert resposta.json()["status"] == AnuncioStatus.ENCERRADO

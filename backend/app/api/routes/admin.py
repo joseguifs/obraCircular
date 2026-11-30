@@ -7,6 +7,8 @@ from app.api.dependencies import CurrentAdmin, DatabaseSession
 from app.schemas.admin import (
     AdminAnuncioFilters,
     AdminAnuncioListResponse,
+    AdminAnuncioResponse,
+    AdminAnuncioUpdate,
     AdminContestacaoDecisao,
     AdminContestacaoFilters,
     AdminContestacaoListResponse,
@@ -115,6 +117,20 @@ async def listar_anuncios(
     filtros: Annotated[AdminAnuncioFilters, Query()],
 ) -> AdminAnuncioListResponse:
     return await AdminService(session).listar_anuncios(filtros)
+
+
+@router.patch(
+    "/ads/{anuncio_id}",
+    response_model=AdminAnuncioResponse,
+    summary="Ajusta os dados de um anúncio (moderação)",
+)
+async def atualizar_anuncio(
+    anuncio_id: UUID,
+    dados: AdminAnuncioUpdate,
+    session: DatabaseSession,
+    _admin: CurrentAdmin,
+) -> AdminAnuncioResponse:
+    return await AdminService(session).atualizar_anuncio(anuncio_id, dados)
 
 
 @router.post(

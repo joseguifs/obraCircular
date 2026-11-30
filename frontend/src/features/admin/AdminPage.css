@@ -175,6 +175,30 @@
   gap: 10px;
 }
 
+.admin-item:has(.admin-edicao) {
+  flex-wrap: wrap;
+}
+
+.admin-edicao {
+  display: grid;
+  flex-basis: 100%;
+  gap: 4px;
+  padding-top: 16px;
+  border-top: 1px solid var(--cinza-linha);
+}
+
+.admin-edicao-grade {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 16px;
+}
+
+@media (max-width: 720px) {
+  .admin-edicao-grade {
+    grid-template-columns: 1fr;
+  }
+}
+
 .admin-status-select {
   margin-bottom: 0;
 }

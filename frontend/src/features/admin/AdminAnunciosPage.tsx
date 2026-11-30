@@ -3,6 +3,7 @@ import { Link } from 'react-router'
 import { mensagemApiErro, resolverUrlDaApi } from '../../lib/api'
 import { formatarData, formatarMoeda } from '../../lib/formatarTempo'
 import { encerrarAnuncioAdmin, excluirAnuncioAdmin, listarAnunciosAdmin } from './adminApi'
+import { EditarAnuncioAdmin } from './EditarAnuncioAdmin'
 import { Paginacao } from './Paginacao'
 import { ROTULOS_STATUS_ANUNCIO } from './rotulos'
 import type { AnuncioAdmin, AnuncioStatus, ListaAnunciosAdmin } from './types'
@@ -22,6 +23,7 @@ export function AdminAnunciosPage() {
   const [concluida, setConcluida] = useState({ chave: '', erro: '' })
   const [confirmando, setConfirmando] = useState<Acao>(null)
   const [executando, setExecutando] = useState(false)
+  const [editandoId, setEditandoId] = useState<string | null>(null)
   const [aviso, setAviso] = useState({ tipo: '', texto: '' })
 
   // Identifica a consulta atual; enquanto a última concluída for outra, está carregando.
@@ -152,8 +154,21 @@ export function AdminAnunciosPage() {
                 anuncio={anuncio}
                 confirmando={confirmando?.anuncioId === anuncio.id ? confirmando.tipo : null}
                 executando={executando}
+                editando={editandoId === anuncio.id}
+                aoEditar={() => {
+                  setAviso({ tipo: '', texto: '' })
+                  setConfirmando(null)
+                  setEditandoId(anuncio.id)
+                }}
+                aoSalvarEdicao={() => {
+                  setEditandoId(null)
+                  setAviso({ tipo: 'sucesso', texto: 'Anúncio atualizado.' })
+                  setVersao((atual) => atual + 1)
+                }}
+                aoCancelarEdicao={() => setEditandoId(null)}
                 aoSolicitar={(tipo) => {
                   setAviso({ tipo: '', texto: '' })
+                  setEditandoId(null)
                   setConfirmando({ tipo, anuncioId: anuncio.id })
                 }}
                 aoConfirmar={() => confirmando && executar(confirmando)}
@@ -179,6 +194,10 @@ interface LinhaAnuncioProps {
   anuncio: AnuncioAdmin
   confirmando: 'encerrar' | 'excluir' | null
   executando: boolean
+  editando: boolean
+  aoEditar: () => void
+  aoSalvarEdicao: () => void
+  aoCancelarEdicao: () => void
   aoSolicitar: (tipo: 'encerrar' | 'excluir') => void
   aoConfirmar: () => void
   aoCancelar: () => void
@@ -188,6 +207,10 @@ function LinhaAnuncio({
   anuncio,
   confirmando,
   executando,
+  editando,
+  aoEditar,
+  aoSalvarEdicao,
+  aoCancelarEdicao,
   aoSolicitar,
   aoConfirmar,
   aoCancelar,
@@ -218,7 +241,7 @@ function LinhaAnuncio({
         </small>
       </div>
 
-      {!excluido && (
+      {!excluido && !editando && (
         <div className="admin-actions">
           {confirmando ? (
             <>
@@ -241,6 +264,14 @@ function LinhaAnuncio({
             </>
           ) : (
             <>
+              <button
+                type="button"
+                className="secondary-button"
+                aria-label={`Editar ${anuncio.titulo}`}
+                onClick={aoEditar}
+              >
+                Editar
+              </button>
               {anuncio.status !== 'ENCERRADO' && (
                 <button
                   type="button"
@@ -262,6 +293,10 @@ function LinhaAnuncio({
             </>
           )}
         </div>
+      )}
+
+      {editando && (
+        <EditarAnuncioAdmin anuncio={anuncio} aoSalvar={aoSalvarEdicao} aoCancelar={aoCancelarEdicao} />
       )}
     </li>
   )
