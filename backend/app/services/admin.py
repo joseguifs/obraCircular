@@ -7,7 +7,7 @@ from app.core.config import get_settings
 from app.core.exceptions import AppError
 from app.models.anuncio import Anuncio
 from app.models.categoria import Categoria
-from app.models.enums import AnuncioStatus, UsuarioStatus
+from app.models.enums import AnuncioStatus, CategoriaStatus, UsuarioStatus
 from app.models.usuario import Usuario
 from app.repositories.administrador import AdministradorRepository
 from app.repositories.anuncio_imagem import AnuncioImagemRepository
@@ -15,6 +15,7 @@ from app.schemas.admin import (
     AdminAnuncioFilters,
     AdminAnuncioListResponse,
     AdminAnuncioResponse,
+    AdminAnuncioUpdate,
     AdminResumoResponse,
     AdminUsuarioFilters,
     AdminUsuarioListResponse,
@@ -142,6 +143,40 @@ class AdminService:
             limit=filtros.limit,
         )
 
+    async def atualizar_anuncio(
+        self,
+        anuncio_id: UUID,
+        dados: AdminAnuncioUpdate,
+    ) -> AdminAnuncioResponse:
+        """Ajusta título, descrição, categoria, preço ou quantidade de qualquer anúncio.
+
+        Não exige vendedor ativo (a moderação corrige anúncios de contas bloqueadas) e
+        não altera pedidos existentes, que guardam o próprio preço unitário.
+        """
+        async with self.session.begin():
+            anuncio = await self._buscar_anuncio(anuncio_id)
+
+            if dados.categoria_id is not None:
+                await self._validar_categoria(dados.categoria_id)
+
+            for campo, valor in dados.model_dump(exclude_unset=True).items():
+                setattr(anuncio, campo, valor)
+
+            # Estoque zerado esgota e reposição reativa; encerrado nunca é reativado,
+            # mas pode ser corrigido (o texto continua visível no histórico de pedidos).
+            if anuncio.status != AnuncioStatus.ENCERRADO:
+                anuncio.status = (
+                    AnuncioStatus.ESGOTADO if anuncio.quantidade == 0 else AnuncioStatus.ATIVO
+                )
+
+            await self.session.flush()
+            await self.session.refresh(anuncio)
+            vendedor = await self.session.get(Usuario, anuncio.vendedor_id)
+            categoria = await self.session.get(Categoria, anuncio.categoria_id)
+            capas = await self.imagem_repository.listar_capas([anuncio.id])
+            assert vendedor is not None and categoria is not None
+            return self._anuncio_response(anuncio, vendedor, categoria, capas.get(anuncio.id))
+
     async def encerrar_anuncio(self, anuncio_id: UUID) -> None:
         async with self.session.begin():
             anuncio = await self._buscar_anuncio(anuncio_id)
@@ -179,6 +214,21 @@ class AdminService:
             )
         return anuncio
 
+    async def _validar_categoria(self, categoria_id: UUID) -> None:
+        categoria = await self.session.get(Categoria, categoria_id)
+        if categoria is None:
+            raise AppError(
+                status_code=404,
+                detail="Categoria não encontrada.",
+                code="CATEGORY_NOT_FOUND",
+            )
+        if categoria.status != CategoriaStatus.ATIVA:
+            raise AppError(
+                status_code=400,
+                detail="A categoria precisa estar ativa.",
+                code="CATEGORY_NOT_ACTIVE",
+            )
+
     async def _usuario_response(self, usuario: Usuario) -> AdminUsuarioResponse:
         return AdminUsuarioResponse.model_validate(usuario).model_copy(
             update={"administrador": await self.repository.eh_administrador(usuario.id)}
@@ -194,6 +244,7 @@ class AdminService:
         return AdminAnuncioResponse(
             id=anuncio.id,
             titulo=anuncio.titulo,
+            descricao=anuncio.descricao,
             preco=anuncio.preco,
             quantidade=anuncio.quantidade,
             status=anuncio.status,

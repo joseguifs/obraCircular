@@ -1,9 +1,9 @@
 from datetime import datetime
 from decimal import Decimal
-from typing import Literal
+from typing import Literal, Self
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from app.models.enums import (
     AnuncioStatus,
@@ -12,6 +12,7 @@ from app.models.enums import (
     ReembolsoStatus,
     UsuarioStatus,
 )
+from app.schemas.anuncio import Preco
 
 
 class ContagemPorStatus(BaseModel):
@@ -76,6 +77,7 @@ class AdminAnuncioFilters(BaseModel):
 class AdminAnuncioResponse(BaseModel):
     id: UUID
     titulo: str
+    descricao: str
     preco: Decimal
     quantidade: int
     status: AnuncioStatus
@@ -96,6 +98,30 @@ class AdminAnuncioListResponse(BaseModel):
     total: int
     offset: int
     limit: int
+
+
+class AdminAnuncioUpdate(BaseModel):
+    """Ajuste de dados do anúncio pela moderação.
+
+    Endereço e imagens continuam sendo do vendedor, e o status é derivado da
+    quantidade (encerrar tem rota própria).
+    """
+
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+
+    titulo: str | None = Field(default=None, min_length=3, max_length=150)
+    descricao: str | None = Field(default=None, min_length=10)
+    categoria_id: UUID | None = None
+    preco: Preco | None = None
+    quantidade: int | None = Field(default=None, ge=0)
+
+    @model_validator(mode="after")
+    def validar_campos_informados(self) -> Self:
+        if not self.model_fields_set:
+            raise ValueError("Informe ao menos um campo para atualizar.")
+        if any(getattr(self, campo) is None for campo in self.model_fields_set):
+            raise ValueError("Campos obrigatórios não podem receber null.")
+        return self
 
 
 class AdminContestacaoFilters(BaseModel):

@@ -1,5 +1,7 @@
 import { apiRequest } from '../../lib/api'
 import type {
+  AjusteAnuncioAdmin,
+  AnuncioAdmin,
   ContestacaoAdmin,
   ContestacaoStatus,
   DecisaoContestacao,
@@ -54,6 +56,16 @@ export function definirAdministrador(
 
 export function listarAnunciosAdmin(filtros: FiltrosAnunciosAdmin): Promise<ListaAnunciosAdmin> {
   return apiRequest<ListaAnunciosAdmin>(`/admin/ads?${parametrosListagem(filtros)}`)
+}
+
+export function atualizarAnuncioAdmin(
+  anuncioId: string,
+  ajuste: AjusteAnuncioAdmin,
+): Promise<AnuncioAdmin> {
+  return apiRequest<AnuncioAdmin>(`/admin/ads/${anuncioId}`, {
+    method: 'PATCH',
+    body: JSON.stringify(ajuste),
+  })
 }
 
 export function encerrarAnuncioAdmin(anuncioId: string): Promise<void> {

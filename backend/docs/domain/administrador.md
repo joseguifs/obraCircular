@@ -15,6 +15,13 @@ O administrador é um usuário comum que também possui um registro na tabela
 - O administrador pode encerrar ou excluir logicamente qualquer anúncio para moderação.
   As mesmas regras do vendedor se aplicam: exclusão lógica por `deletado_em`, anúncio
   encerrado não é reativado e pedidos existentes não são alterados.
+- O administrador pode ajustar título, descrição, categoria, preço e quantidade de
+  qualquer anúncio não excluído (`PATCH /admin/ads/{id}`), mesmo que o vendedor esteja
+  bloqueado. Endereço e imagens continuam sendo do vendedor. A categoria precisa estar
+  ativa e o status acompanha a quantidade (`ESGOTADO` com zero, `ATIVO` com estoque).
+  Anúncio `ENCERRADO` também pode ser corrigido (o texto segue visível no histórico de
+  pedidos), mas continua encerrado.
+  Pedidos existentes guardam o próprio preço unitário e não mudam.
 - O primeiro administrador é criado pela linha de comando
   (`python -m app.cli.promover_administrador <email>`).
 
