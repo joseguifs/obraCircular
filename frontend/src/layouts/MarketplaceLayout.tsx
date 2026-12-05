@@ -90,7 +90,7 @@ export function MarketplaceLayout() {
             <SearchIcon />
             <input
               type="search"
-              placeholder="Buscar materiais, marcas, cidades…"
+              placeholder="Buscar materiais…"
               aria-label="Buscar anúncios"
               value={busca}
               onChange={(evento) => alterarBusca(evento.target.value)}
@@ -98,10 +98,6 @@ export function MarketplaceLayout() {
           </form>
 
           <div className="app-header-actions">
-            <span className="app-icon-button" aria-hidden="true">
-              <BellIcon />
-            </span>
-
             {!naAdministracao && (
               <Link to="/anuncios/novo" className="app-button-primary">
                 <PlusIcon />
@@ -176,7 +172,13 @@ function useCabecalhoCompacto<T extends HTMLElement>() {
   useEffect(() => {
     const barra = ref.current
     if (!barra) return
-    const atualizar = () => medir.current()
+    const atualizar = () => {
+      medir.current()
+      // Publica a altura real do cabeçalho fixo (muda com o modo compacto e no celular)
+      // para elementos sticky das páginas não ficarem escondidos embaixo dele.
+      const altura = barra.parentElement?.getBoundingClientRect().height
+      if (altura) document.documentElement.style.setProperty('--altura-cabecalho', `${altura}px`)
+    }
     const redimensionamento =
       typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(atualizar)
     redimensionamento?.observe(barra)
@@ -199,15 +201,6 @@ function SearchIcon() {
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <circle cx="11" cy="11" r="6.5" />
       <path d="M16 16l4 4" />
-    </svg>
-  )
-}
-
-function BellIcon() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M18 15V10a6 6 0 10-12 0v5l-1.5 2.5h15L18 15z" />
-      <path d="M10 19.5a2.2 2.2 0 004 0" />
     </svg>
   )
 }

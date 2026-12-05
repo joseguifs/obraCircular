@@ -81,6 +81,8 @@ export function AnuncioDetalhePage() {
       .then(async (anuncioRecebido) => {
         if (!ativo) return
         setAnuncio(anuncioRecebido)
+        // O nome do material na aba ajuda quem compara vários anúncios abertos.
+        document.title = `${anuncioRecebido.titulo} | Obra Circular`
 
         const [resultadoCategoria, resultadoImagens] = await Promise.allSettled([
           buscarCategoria(anuncioRecebido.categoria_id),

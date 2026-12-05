@@ -55,6 +55,8 @@ export function observarSessao(callback: (sessao: Sessao | null) => void) {
 export function atualizarUsuarioDaSessao(usuario: Usuario) {
   const sessao = obterSessaoArmazenada()
   if (sessao?.usuario.id === usuario.id) {
-    salvarSessaoArmazenada({ ...sessao, usuario })
+    // Mescla em vez de substituir: /users/{id} não devolve campos que só vêm no login
+    // (como `administrador`), e perdê-los escondia o menu de administração.
+    salvarSessaoArmazenada({ ...sessao, usuario: { ...sessao.usuario, ...usuario } })
   }
 }

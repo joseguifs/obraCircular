@@ -42,7 +42,7 @@
   height: 42px;
   place-items: center;
   border: 0;
-  border-radius: 6px;
+  border-radius: var(--raio-sm);
   color: var(--cinza-texto-forte);
   background: transparent;
   cursor: pointer;
@@ -78,7 +78,7 @@
   gap: 12px;
   margin: 24px 0 14px;
   color: var(--cinza-texto);
-  font-size: 13px;
+  font-size: var(--texto-sm);
   white-space: nowrap;
 }
 
@@ -94,12 +94,12 @@
   width: 100%;
   min-height: 48px;
   border: 1.5px solid var(--grafite);
-  border-radius: 8px;
+  border-radius: var(--raio);
   color: var(--grafite);
   background: #fff;
   cursor: pointer;
   font: inherit;
-  font-size: 15px;
+  font-size: var(--texto-base);
   font-weight: 800;
 }
 
@@ -117,4 +117,16 @@
   font: inherit;
   font-weight: 800;
   text-decoration: underline;
+}
+
+/* No login o painel acompanha a altura do card, com a mensagem no topo e os
+   benefícios na base. No cadastro o formulário é longo demais para isso. */
+@media (min-width: 981px) {
+  .auth-main:has(.login-card) {
+    align-items: stretch;
+  }
+
+  .auth-main:has(.login-card) .auth-intro {
+    justify-content: space-between;
+  }
 }

@@ -21,7 +21,7 @@
 
 .minhas-perguntas-item {
   border: 1px solid var(--cinza-borda);
-  border-radius: 10px;
+  border-radius: var(--raio-lg);
   background: #fff;
   overflow: hidden;
 }
@@ -47,8 +47,8 @@
   place-items: center;
   width: 48px;
   height: 40px;
-  border-radius: 6px;
-  background: #eef1f4;
+  border-radius: var(--raio-sm);
+  background: var(--neutro-fundo);
   overflow: hidden;
   color: var(--cinza-texto);
   font-size: 9px;
@@ -66,17 +66,17 @@
   flex: 1 1 200px;
   min-width: 0;
   color: var(--cinza-texto-forte);
-  font-size: 14px;
+  font-size: var(--texto-md);
   font-weight: 700;
   overflow-wrap: anywhere;
 }
 
 .minhas-perguntas-selo {
   padding: 4px 10px;
-  border-radius: 10px;
+  border-radius: var(--raio-lg);
   color: var(--azul-escuro);
   background: var(--azul-suave-bg);
-  font-size: 12px;
+  font-size: var(--texto-xs);
   font-weight: 800;
 }
 
@@ -90,10 +90,10 @@
   padding: 13px 14px;
   resize: vertical;
   border: 1px solid var(--cinza-borda);
-  border-radius: 8px;
+  border-radius: var(--raio);
   color: var(--azul-marinho);
   background: var(--cinza-fundo-input);
-  font-size: 14px;
+  font-size: var(--texto-md);
   line-height: 1.5;
 }
 

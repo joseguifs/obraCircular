@@ -25,7 +25,7 @@
 }
 
 .logo-type {
-  font-size: 19px;
+  font-size: var(--texto-2xl);
   font-weight: 500;
   letter-spacing: 0.2px;
 }
@@ -47,7 +47,7 @@
 .auth-header-texto {
   margin: 0;
   color: var(--cinza-acinzentado-1);
-  font-size: 14px;
+  font-size: var(--texto-md);
 }
 
 .auth-header-texto button {
@@ -67,7 +67,7 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 480px);
   align-items: start;
   gap: 28px;
-  max-width: 1280px;
+  max-width: var(--largura-pagina);
   margin: 0 auto;
   padding: 40px clamp(20px, 4vw, 40px) 64px;
 }
@@ -94,7 +94,7 @@
 .auth-sobretitulo {
   margin: 0 0 12px;
   color: var(--azul-texto-claro);
-  font-size: 13px;
+  font-size: var(--texto-sm);
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -115,56 +115,56 @@
   max-width: 46ch;
   margin: 16px 0 0;
   color: var(--cinza-acinzentado-1);
-  font-size: 16px;
+  font-size: var(--texto-lg);
   line-height: 1.55;
 }
 
+/* Benefícios como colunas de texto separadas por um filete, sem ícone nem caixa:
+   a hierarquia vem só da tipografia, e o filete azul marca o início de cada item. */
 .auth-beneficios {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
+  gap: 24px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .auth-beneficios li {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 6px;
-  padding: 14px;
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.06);
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
 }
 
-/* Marca de conferido, a mesma das garantias da home. */
 .auth-beneficios li::before {
   content: '';
-  width: 20px;
-  height: 20px;
-  border-radius: 5px;
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
-    center / 100% no-repeat,
-    var(--verde-obra);
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 24px;
+  height: 2px;
+  background: var(--azul-texto-claro);
 }
 
 .auth-beneficios strong {
   color: #fff;
-  font-size: 14.5px;
+  font-size: var(--texto-md);
   font-weight: 800;
 }
 
 .auth-beneficios span {
   color: var(--cinza-acinzentado-1);
-  font-size: 13px;
+  font-size: var(--texto-sm);
   line-height: 1.45;
 }
 
 .eyebrow,
 .step-label {
   color: var(--planta);
-  font-size: 14px;
+  font-size: var(--texto-md);
   font-weight: 700;
   letter-spacing: 0;
 }
@@ -191,7 +191,7 @@
 .success-state > p {
   margin: 0;
   color: var(--cinza-texto);
-  font-size: 15px;
+  font-size: var(--texto-base);
   line-height: 1.55;
 }
 
@@ -211,13 +211,13 @@
   justify-content: space-between;
   align-items: baseline;
   color: var(--azul-marinho);
-  font-size: 13px;
+  font-size: var(--texto-sm);
   font-weight: 700;
 }
 
 .field-group label span {
   color: var(--cinza-icone);
-  font-size: 11.5px;
+  font-size: var(--texto-xs);
   font-weight: 600;
 }
 
@@ -228,7 +228,7 @@
   height: 50px;
   padding: 0 14px;
   border: 1.5px solid var(--prumo);
-  border-radius: 8px;
+  border-radius: var(--raio);
   background: var(--cinza-fundo-input);
   transition: border-color 160ms ease, box-shadow 160ms ease;
 }
@@ -277,7 +277,7 @@
   color: var(--azul-marinho);
   background: transparent;
   font-family: var(--fonte-corpo);
-  font-size: 15px;
+  font-size: var(--texto-base);
   font-weight: 500;
 }
 
@@ -286,7 +286,7 @@
 }
 
 .field-box input::placeholder {
-  color: #9ba6b5;
+  color: var(--cinza-icone);
 }
 
 .field-error {
@@ -295,7 +295,7 @@
   gap: 7px;
   margin: 0;
   color: var(--vermelho);
-  font-size: 12.5px;
+  font-size: var(--texto-sm);
   font-weight: 600;
   line-height: 1.4;
 }
@@ -341,7 +341,7 @@
 .password-strength-bar {
   flex: 1;
   height: 5px;
-  border-radius: 3px;
+  border-radius: var(--raio-xs);
   background: var(--cinza-borda);
 }
 
@@ -350,7 +350,7 @@
 }
 
 .password-strength-bar--2 {
-  background: #d2a03a;
+  background: var(--alerta);
 }
 
 .password-strength-bar--3 {
@@ -359,7 +359,7 @@
 
 .password-strength span {
   color: var(--cinza-texto);
-  font-size: 12px;
+  font-size: var(--texto-xs);
   font-weight: 700;
 }
 
@@ -367,7 +367,7 @@
   display: flex;
   align-items: center;
   gap: 11px;
-  font-size: 13.5px;
+  font-size: var(--texto-md);
   font-weight: 600;
   color: var(--cinza-texto-forte);
 }
@@ -396,7 +396,7 @@
   height: 24px;
   padding: 0;
   border: 1px solid var(--cinza-borda);
-  border-radius: 7px;
+  border-radius: var(--raio-sm);
   background: #fff;
   color: transparent;
   cursor: pointer;
@@ -431,12 +431,12 @@
   align-items: flex-start;
   gap: 10px;
   padding: 12px 14px;
-  border: 1px solid #efc2b9;
+  border: 1px solid var(--erro-borda);
   border-left: 4px solid var(--vermelho);
-  border-radius: 6px;
-  background: #fbefec;
+  border-radius: var(--raio-sm);
+  background: var(--erro-fundo);
   color: var(--vermelho);
-  font-size: 13.5px;
+  font-size: var(--texto-md);
   font-weight: 600;
   line-height: 1.5;
 }
@@ -452,9 +452,9 @@
 }
 
 .form-alert--sucesso {
-  border-color: #b9dcc7;
+  border-color: var(--sucesso-borda);
   border-left-color: var(--verde-obra);
-  background: #ecf6f0;
+  background: var(--sucesso-fundo);
   color: var(--verde-obra);
 }
 
@@ -466,11 +466,11 @@
   gap: 11px;
   padding: 0 20px;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--raio);
   color: #fff;
   background: var(--planta);
   cursor: pointer;
-  font-size: 16px;
+  font-size: var(--texto-lg);
   font-weight: 700;
   transition: background 160ms ease;
 }
@@ -515,7 +515,7 @@
 .privacy-note {
   margin: -2px 0 0;
   color: var(--cinza-icone);
-  font-size: 12.5px;
+  font-size: var(--texto-sm);
   line-height: 1.55;
   text-align: center;
 }
@@ -529,7 +529,7 @@
 .login-hint {
   margin: 0;
   color: var(--cinza-texto);
-  font-size: 14px;
+  font-size: var(--texto-md);
   font-weight: 600;
   text-align: center;
 }
@@ -609,18 +609,7 @@
 
   .auth-beneficios {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .auth-beneficios li {
-    display: grid;
-    grid-template-columns: 20px minmax(0, 1fr);
-    column-gap: 12px;
-    padding: 0;
-    background: transparent;
-  }
-
-  .auth-beneficios li::before {
-    grid-row: span 2;
+    gap: 16px;
   }
 }
 
@@ -631,7 +620,7 @@
   }
 
   .auth-header-texto {
-    font-size: 13px;
+    font-size: var(--texto-sm);
   }
 
   .form-card {
@@ -640,7 +629,7 @@
 
   .form-heading h2,
   .success-state h2 {
-    font-size: 32px;
+    font-size: var(--texto-5xl);
   }
 
   .password-grid {

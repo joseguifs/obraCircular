@@ -138,7 +138,9 @@ export function MeusAnunciosPage() {
                     </p>
                     <div className="meus-anuncios-rodape">
                       <strong>{formatarMoeda(anuncio.preco)}</strong>
-                      <span>{anuncio.quantidade} unidades</span>
+                      <span>
+                        {anuncio.quantidade} {anuncio.quantidade === 1 ? 'unidade' : 'unidades'}
+                      </span>
                       <span
                         className={`meus-anuncios-status meus-anuncios-status--${anuncio.status.toLowerCase()}`}
                       >
@@ -169,7 +171,7 @@ export function MeusAnunciosPage() {
                       <p>
                         {anuncio.em_destaque && anuncio.destaque_ate
                           ? `No topo das buscas até ${formatarDataHora(anuncio.destaque_ate)}.`
-                          : 'Quer vender mais rápido? Coloque este anúncio no topo das buscas.'}
+                          : 'Coloque este anúncio no topo das buscas.'}
                       </p>
                       <button
                         type="button"

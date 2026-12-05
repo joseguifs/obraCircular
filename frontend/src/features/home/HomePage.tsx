@@ -11,7 +11,7 @@ import { useAuth } from '../autenticacao/useAuth'
 import { DestaqueDialog } from '../anuncios/DestaqueDialog'
 import { SeloDestaque } from '../anuncios/DestaqueOferta'
 
-/** Quantos anúncios pagos cabem na vitrine do topo; os demais seguem na grade. */
+/** Quantos anúncios pagos cabem na vitrine do topo; os demais seguem na lista. */
 const MAXIMO_VITRINE = 5
 /** Tempo de exibição de cada anúncio na vitrine antes de passar ao próximo. */
 const INTERVALO_VITRINE_MS = 6000
@@ -39,14 +39,6 @@ function textoQuantidade(quantidade: number): string {
   return `${quantidade} ${quantidade === 1 ? 'unidade disponível' : 'unidades disponíveis'}`
 }
 
-/** Sigla de duas letras da categoria, no estilo do código de lote de material. */
-function siglaCategoria(nome: string): string {
-  const palavras = nome.trim().split(/\s+/).filter((palavra) => palavra.length > 2)
-  if (palavras.length >= 2) return (palavras[0][0] + palavras[1][0]).toUpperCase()
-  const unica = palavras[0] ?? nome.trim()
-  return (unica.slice(0, 1).toUpperCase() + unica.slice(1, 2).toLowerCase()) || '—'
-}
-
 export function HomePage() {
   const { sessao } = useAuth()
   const usuario = sessao!.usuario
@@ -65,8 +57,7 @@ export function HomePage() {
   // undefined = janela fechada; null = escolher na lista; Anuncio = já escolhido.
   const [destacar, setDestacar] = useState<Anuncio | null | undefined>(undefined)
   const fecharDestaque = useCallback(() => setDestacar(undefined), [])
-  const abrirEscolhaDestaque = useCallback(() => setDestacar(null), [])
-  const { ref: categoriasRef, atributos: categoriasRolagem } = useRolagemHorizontal<HTMLDivElement>()
+  const { ref: filtrosRef, atributos: filtrosRolagem } = useRolagemHorizontal<HTMLDivElement>()
 
   useEffect(() => {
     const temporizador = window.setTimeout(() => setBuscaAtiva(buscaUrl), 350)
@@ -122,15 +113,14 @@ export function HomePage() {
   )
 
   const filtrando = Boolean(buscaAtiva || categoriaId)
-  const temAnunciosAtivos = totalMeusAtivos > 0
 
   // Sem filtro, os anúncios pagos (que a API já devolve primeiro) sobem para a vitrine
-  // do topo e saem da grade, para não aparecerem duas vezes.
+  // do topo e saem da lista, para não aparecerem duas vezes.
   const vitrine = useMemo(
     () => (filtrando ? [] : anuncios.filter((anuncio) => anuncio.em_destaque).slice(0, MAXIMO_VITRINE)),
     [anuncios, filtrando],
   )
-  const grade = useMemo(() => {
+  const lista = useMemo(() => {
     const naVitrine = new Set(vitrine.map((anuncio) => anuncio.id))
     return anuncios.filter((anuncio) => !naVitrine.has(anuncio.id))
   }, [anuncios, vitrine])
@@ -146,54 +136,39 @@ export function HomePage() {
         }.`
 
   return (
-    <main className="home-main">
-      {!filtrando && !erro && (
-        carregando ? (
-          <div className="home-vitrine home-vitrine--carregando" aria-hidden="true" />
-        ) : vitrine.length > 0 ? (
-          <VitrineDestaque
-            anuncios={vitrine}
-            categoriasPorId={categoriasPorId}
-            podeDestacar={temAnunciosAtivos}
-            aoDestacar={abrirEscolhaDestaque}
-          />
-        ) : (
-          <VitrineVazia podeDestacar={temAnunciosAtivos} aoDestacar={abrirEscolhaDestaque} />
-        )
-      )}
+    <main className={vitrine.length > 0 ? 'home-main home-main--com-vitrine' : 'home-main'}>
+      {vitrine.length > 0 && <VitrineDestaque anuncios={vitrine} categoriasPorId={categoriasPorId} />}
 
-      <section className="home-categorias" aria-labelledby="home-categorias-titulo">
-        <h2 id="home-categorias-titulo" className="home-secao-titulo">Explore por categoria</h2>
+      <nav className="home-lateral" aria-labelledby="home-categorias-titulo">
+        <h2 id="home-categorias-titulo" className="home-lateral-titulo">Categorias</h2>
         <div
-          ref={categoriasRef}
-          className="home-categorias-lista rolagem-horizontal"
+          ref={filtrosRef}
+          className="home-filtros rolagem-horizontal"
           role="group"
           aria-label="Filtrar por categoria"
-          {...categoriasRolagem}
+          {...filtrosRolagem}
         >
           <button
             type="button"
-            className="home-categoria"
+            className="home-filtro"
             aria-pressed={categoriaId === null}
             onClick={() => setCategoriaId(null)}
           >
-            <span className="home-categoria-sigla" aria-hidden="true">✱</span>
-            <span className="home-categoria-nome">Todas</span>
+            Todas
           </button>
           {categorias.map((categoria) => (
             <button
               key={categoria.id}
               type="button"
-              className="home-categoria"
+              className="home-filtro"
               aria-pressed={categoriaId === categoria.id}
               onClick={() => setCategoriaId(categoria.id)}
             >
-              <span className="home-categoria-sigla" aria-hidden="true">{siglaCategoria(categoria.nome)}</span>
-              <span className="home-categoria-nome">{categoria.nome}</span>
+              {categoria.nome}
             </button>
           ))}
         </div>
-      </section>
+      </nav>
 
       <section className="home-resultados" aria-labelledby="home-resultados-titulo">
         <header className="home-resultados-cabecalho">
@@ -213,38 +188,61 @@ export function HomePage() {
         )}
 
         <ul className="home-lista">
-          {grade.map((anuncio) => (
-            <CartaoAnuncio
-              key={anuncio.id}
-              anuncio={anuncio}
-              categoria={categoriasPorId.get(anuncio.categoria_id)}
-              meu={anuncio.vendedor_id === usuario.id && anuncio.status === 'ATIVO'}
-              aoDestacar={() => setDestacar(anuncio)}
-            />
-          ))}
+          {lista.map((anuncio) => {
+            const meu = anuncio.vendedor_id === usuario.id && anuncio.status === 'ATIVO'
+            const capa = imagemCapa(anuncio)
+            const categoria = categoriasPorId.get(anuncio.categoria_id)
+            const classes = ['home-item']
+            if (anuncio.em_destaque) classes.push('home-item--destaque')
+            if (meu) classes.push('home-item--meu')
+            return (
+              <li key={anuncio.id} className={classes.join(' ')}>
+                <Link
+                  to={`/anuncios/${anuncio.id}`}
+                  className="home-item-link"
+                  aria-label={`Ver anúncio ${anuncio.titulo}${anuncio.em_destaque ? ' (em destaque)' : ''}`}
+                >
+                  <div className="home-item-foto" style={{ background: corPlaceholder(anuncio.id) }}>
+                    {capa ? (
+                      <img src={capa} alt={`Foto de ${anuncio.titulo}`} className="home-item-imagem" />
+                    ) : (
+                      <span className="home-item-foto-legenda">Sem foto ainda</span>
+                    )}
+                    {anuncio.em_destaque && <SeloDestaque className="home-item-selo" />}
+                  </div>
+                  <div className="home-item-info">
+                    <h3>{anuncio.titulo}</h3>
+                    <p className="home-item-preco">
+                      {formatarMoeda(anuncio.preco)}
+                      <span> por unidade</span>
+                    </p>
+                    <p className="home-item-quantidade">{textoQuantidade(anuncio.quantidade)}</p>
+                    <p className="home-item-rodape">
+                      {categoria && <span>{categoria}</span>}
+                      <span>Publicado {formatarTempoRelativo(anuncio.postado_em)}</span>
+                    </p>
+                  </div>
+                </Link>
+                {meu && (
+                  <div className="home-item-acoes">
+                    <span>Seu anúncio</span>
+                    <button
+                      type="button"
+                      className="home-botao-contorno"
+                      onClick={() => setDestacar(anuncio)}
+                      aria-label={`${anuncio.em_destaque ? 'Estender destaque de' : 'Destacar'} ${anuncio.titulo}`}
+                    >
+                      {anuncio.em_destaque ? 'Estender destaque' : 'Destacar'}
+                    </button>
+                  </div>
+                )}
+              </li>
+            )
+          })}
         </ul>
       </section>
 
-      <FaixaVender podeDestacar={temAnunciosAtivos} aoDestacar={abrirEscolhaDestaque} />
-
-      <ul className="home-garantias" aria-label="Como a Obra Circular protege a negociação">
-        <li>
-          <strong>Pagamento pelo Mercado Pago</strong>
-          <span>Você paga no checkout do Mercado Pago, sem passar dados ao vendedor.</span>
-        </li>
-        <li>
-          <strong>Entrega confirmada com PIN</strong>
-          <span>O comprador só libera o código quando recebe o material.</span>
-        </li>
-        <li>
-          <strong>7 dias para contestar</strong>
-          <span>O vendedor recebe só depois da entrega e do prazo de contestação.</span>
-        </li>
-        <li>
-          <strong>Pergunte antes de comprar</strong>
-          <span>Tire dúvidas com o vendedor direto na página do anúncio.</span>
-        </li>
-      </ul>
+      {totalMeusAtivos > 0 && <ConviteDestaque aoDestacar={() => setDestacar(null)} />}
 
       {destacar !== undefined && <DestaqueDialog anuncio={destacar} aoFechar={fecharDestaque} />}
     </main>
@@ -254,8 +252,6 @@ export function HomePage() {
 interface VitrineDestaqueProps {
   anuncios: Anuncio[]
   categoriasPorId: Map<string, string>
-  podeDestacar: boolean
-  aoDestacar: () => void
 }
 
 /**
@@ -263,7 +259,7 @@ interface VitrineDestaqueProps {
  * e os demais pagantes ficam enfileirados ao lado, revezando sozinhos para que todos
  * recebam a mesma exposição.
  */
-function VitrineDestaque({ anuncios, categoriasPorId, podeDestacar, aoDestacar }: VitrineDestaqueProps) {
+function VitrineDestaque({ anuncios, categoriasPorId }: VitrineDestaqueProps) {
   const [indice, setIndice] = useState(0)
   const [pausado, setPausado] = useState(false)
   const reduzirMovimento = usePrefereMenosMovimento()
@@ -297,11 +293,6 @@ function VitrineDestaque({ anuncios, categoriasPorId, podeDestacar, aoDestacar }
       <header className="home-vitrine-cabecalho">
         <h2 id="home-vitrine-titulo">Vitrine em destaque</h2>
         <p>Anúncios pagos pelos vendedores para aparecer aqui primeiro.</p>
-        {podeDestacar && (
-          <button type="button" className="home-vitrine-convite" onClick={aoDestacar}>
-            Quero meu anúncio aqui
-          </button>
-        )}
       </header>
 
       <div className="home-vitrine-corpo">
@@ -377,126 +368,21 @@ function VitrineDestaque({ anuncios, categoriasPorId, podeDestacar, aoDestacar }
   )
 }
 
-/** Sem anúncios pagos no momento, o espaço da vitrine vira um convite para ocupá-lo. */
-function VitrineVazia({ podeDestacar, aoDestacar }: { podeDestacar: boolean; aoDestacar: () => void }) {
+/** Convite discreto ao destaque pago: o amarelo fica reservado aos anúncios pagos. */
+function ConviteDestaque({ aoDestacar }: { aoDestacar: () => void }) {
   return (
-    <section className="home-vitrine home-vitrine--vazia" aria-labelledby="home-vitrine-titulo">
-      <div className="home-vitrine-boas-vindas">
-        <p className="home-vitrine-sobretitulo">Obra Circular</p>
-        <h2 id="home-vitrine-titulo">Sobra de obra de um é material bom para outro.</h2>
-        <p>Compre material de construção que sobrou de outras obras, com pagamento protegido e entrega confirmada.</p>
+    <aside className="home-destaque-chamada" aria-label="Destacar um anúncio seu">
+      <p className="home-destaque-chamada-titulo">Quer vender mais rápido?</p>
+      <p>Anúncios em destaque aparecem na vitrine do topo da página inicial e primeiro nas buscas.</p>
+      <div className="home-destaque-chamada-acoes">
+        <button type="button" className="home-botao-contorno" onClick={aoDestacar}>
+          Destacar um anúncio
+        </button>
+        <Link to="/anuncios/meus" className="home-destaque-chamada-link">
+          Gerenciar em Meus anúncios
+        </Link>
       </div>
-      <div className="home-vitrine-espaco">
-        <SeloDestaque />
-        <p className="home-vitrine-espaco-titulo">Este espaço está livre</p>
-        <p>O anúncio em destaque aparece aqui, no topo da página inicial, antes de todos os outros.</p>
-        {podeDestacar ? (
-          <button type="button" className="home-vitrine-convite" onClick={aoDestacar}>
-            Colocar meu anúncio aqui
-          </button>
-        ) : (
-          <Link to="/anuncios/novo" className="home-vitrine-convite">
-            Anunciar um material
-          </Link>
-        )}
-      </div>
-    </section>
-  )
-}
-
-interface CartaoAnuncioProps {
-  anuncio: Anuncio
-  categoria?: string
-  meu: boolean
-  aoDestacar: () => void
-}
-
-/** Card da grade. Pagantes que não couberem na vitrine ocupam duas colunas. */
-function CartaoAnuncio({ anuncio, categoria, meu, aoDestacar }: CartaoAnuncioProps) {
-  const capa = imagemCapa(anuncio)
-  const classes = ['home-item']
-  if (anuncio.em_destaque) classes.push('home-item--destaque')
-  if (meu) classes.push('home-item--meu')
-
-  return (
-    <li className={classes.join(' ')}>
-      <Link
-        to={`/anuncios/${anuncio.id}`}
-        className="home-item-link"
-        aria-label={`Ver anúncio ${anuncio.titulo}${anuncio.em_destaque ? ' (em destaque)' : ''}`}
-      >
-        <div className="home-item-foto" style={{ background: corPlaceholder(anuncio.id) }}>
-          {capa ? (
-            <img src={capa} alt={`Foto de ${anuncio.titulo}`} className="home-item-imagem" />
-          ) : (
-            <span className="home-item-foto-legenda">Sem foto ainda</span>
-          )}
-          {anuncio.em_destaque && <SeloDestaque className="home-item-selo" />}
-        </div>
-        <div className="home-item-info">
-          {categoria && <p className="home-item-categoria">{categoria}</p>}
-          <h3>{anuncio.titulo}</h3>
-          <p className="home-item-preco">
-            {formatarMoeda(anuncio.preco)}
-            <span> por unidade</span>
-          </p>
-          <p className="home-item-quantidade">{textoQuantidade(anuncio.quantidade)}</p>
-          <p className="home-item-rodape">Publicado {formatarTempoRelativo(anuncio.postado_em)}</p>
-        </div>
-      </Link>
-      {meu && (
-        <div className="home-item-acoes">
-          <span>Seu anúncio</span>
-          <button
-            type="button"
-            className="home-botao-contorno"
-            onClick={aoDestacar}
-            aria-label={`${anuncio.em_destaque ? 'Estender destaque de' : 'Destacar'} ${anuncio.titulo}`}
-          >
-            {anuncio.em_destaque ? 'Estender' : 'Destacar'}
-          </button>
-        </div>
-      )}
-    </li>
-  )
-}
-
-/** Faixa escura para quem quer vender; quem já anuncia também é convidado ao destaque. */
-function FaixaVender({ podeDestacar, aoDestacar }: { podeDestacar: boolean; aoDestacar: () => void }) {
-  return (
-    <section className="home-vender" aria-labelledby="home-vender-titulo">
-      <div className="home-vender-texto">
-        <h2 id="home-vender-titulo">
-          {podeDestacar ? 'Quer vender mais rápido?' : 'Sobrou material na sua obra?'}
-        </h2>
-        <p>
-          {podeDestacar
-            ? 'Coloque um anúncio seu na vitrine do topo da página inicial e à frente dos outros nas buscas.'
-            : 'Anuncie em poucos minutos e receba pelo Mercado Pago depois que a entrega for confirmada.'}
-        </p>
-      </div>
-      <ol className="home-vender-passos" aria-label="Como vender">
-        <li><strong>1</strong> Publique com fotos</li>
-        <li><strong>2</strong> Combine a entrega</li>
-        <li><strong>3</strong> Receba o repasse</li>
-      </ol>
-      <div className="home-vender-acoes">
-        {podeDestacar ? (
-          <>
-            <button type="button" className="home-vender-destacar" onClick={aoDestacar}>
-              Destacar um anúncio
-            </button>
-            <Link to="/anuncios/meus" className="home-vender-link">
-              Gerenciar em Meus anúncios
-            </Link>
-          </>
-        ) : (
-          <Link to="/anuncios/novo" className="home-vender-anunciar">
-            Anunciar agora
-          </Link>
-        )}
-      </div>
-    </section>
+    </aside>
   )
 }
 

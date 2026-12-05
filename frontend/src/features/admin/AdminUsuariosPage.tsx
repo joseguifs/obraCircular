@@ -4,6 +4,7 @@ import { useAuth } from '../autenticacao/useAuth'
 import { alterarStatusUsuario, definirAdministrador, listarUsuariosAdmin } from './adminApi'
 import { Paginacao } from './Paginacao'
 import { formatarData } from '../../lib/formatarTempo'
+import { formatarTelefone } from '../../lib/texto'
 import { ROTULOS_STATUS_USUARIO } from './rotulos'
 import type { ListaUsuariosAdmin, UsuarioAdmin, UsuarioStatus } from './types'
 
@@ -159,7 +160,7 @@ export function AdminUsuariosPage() {
                     </div>
                     <p>
                       {usuario.email}
-                      {usuario.telefone ? ` · ${usuario.telefone}` : ''}
+                      {usuario.telefone ? ` · ${formatarTelefone(usuario.telefone)}` : ''}
                     </p>
                     <small>Cadastrado em {formatarData(usuario.criado_em)}</small>
                   </div>

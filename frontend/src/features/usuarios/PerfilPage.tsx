@@ -2,7 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { CampoConta } from '../../components/CampoConta'
 import { ApiError } from '../../lib/api'
-import { obterIniciais } from '../../lib/texto'
+import { formatarTelefone, obterIniciais } from '../../lib/texto'
 import { atualizarUsuarioDaSessao } from '../autenticacao/sessaoStorage'
 import { useAuth } from '../autenticacao/useAuth'
 import type { Usuario } from './types'
@@ -217,7 +217,7 @@ export function PerfilPage() {
                     <div className="profile-dado">
                       <dt className="profile-dado-label">Telefone</dt>
                       <dd className="profile-dado-valor">
-                        {usuario.telefone ?? 'Não informado'}
+                        {usuario.telefone ? formatarTelefone(usuario.telefone) : 'Não informado'}
                       </dd>
                     </div>
                   </dl>

@@ -1,7 +1,7 @@
 /* Detalhe do anúncio: galeria, ficha e perguntas à esquerda; compra fixa à direita.
    O amarelo de sinalização aparece só quando o anúncio tem destaque pago. */
 .ad-detail-page {
-  max-width: 1280px;
+  max-width: var(--largura-pagina);
   margin: 0 auto;
   padding: 20px clamp(20px, 4vw, 40px) 72px;
 }
@@ -13,7 +13,7 @@
   gap: 6px 8px;
   margin-bottom: 16px;
   color: var(--cinza-texto);
-  font-size: 13.5px;
+  font-size: var(--texto-md);
 }
 
 .ad-detail-trilha a {
@@ -57,7 +57,7 @@
 
 .ad-detail-card {
   overflow: hidden;
-  border-radius: 10px;
+  border-radius: var(--raio-lg);
   background: #fff;
 }
 
@@ -97,7 +97,7 @@
   display: grid;
   place-items: center;
   color: rgba(255, 255, 255, 0.7);
-  font-size: 14px;
+  font-size: var(--texto-md);
   font-weight: 600;
 }
 
@@ -113,16 +113,16 @@
 
 .ad-detail-foto .ad-detail-selo {
   padding: 6px 12px 6px 6px;
-  font-size: 13px;
+  font-size: var(--texto-sm);
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
 }
 
 .ad-detail-status {
   padding: 5px 10px;
-  border-radius: 6px;
+  border-radius: var(--raio-sm);
   color: #fff;
   background: var(--vermelho);
-  font-size: 12.5px;
+  font-size: var(--texto-sm);
   font-weight: 700;
 }
 
@@ -132,10 +132,10 @@
   bottom: 16px;
   z-index: 1;
   padding: 4px 10px;
-  border-radius: 999px;
+  border-radius: var(--raio-pilula);
   color: #fff;
-  background: rgba(27, 36, 48, 0.72);
-  font-size: 12.5px;
+  background: var(--veu);
+  font-size: var(--texto-sm);
   font-weight: 700;
 }
 
@@ -151,7 +151,7 @@
   padding: 0;
   overflow: hidden;
   border: 0;
-  border-radius: 6px;
+  border-radius: var(--raio-sm);
   background: var(--cinza-fundo-input);
   cursor: pointer;
   opacity: 0.72;
@@ -183,7 +183,7 @@
 .ad-detail-perguntas .ad-perguntas h2 {
   margin: 0 0 14px;
   color: var(--grafite);
-  font-size: 19px;
+  font-size: var(--texto-2xl);
   font-weight: 800;
   letter-spacing: 0;
 }
@@ -210,7 +210,7 @@
 
 .ad-detail-ficha-lista dt {
   color: var(--cinza-texto);
-  font-size: 12px;
+  font-size: var(--texto-xs);
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -218,7 +218,7 @@
 
 .ad-detail-ficha-lista dd {
   margin: 4px 0 0;
-  font-size: 15px;
+  font-size: var(--texto-base);
   font-weight: 600;
 }
 
@@ -226,7 +226,7 @@
   max-width: 68ch;
   margin: 0;
   color: var(--cinza-texto-forte);
-  font-size: 15.5px;
+  font-size: var(--texto-lg);
   line-height: 1.6;
   white-space: pre-line;
 }
@@ -248,7 +248,7 @@
 
 .ad-detail-lateral {
   position: sticky;
-  top: 88px;
+  top: calc(var(--altura-cabecalho, 64px) + 24px);
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -260,7 +260,7 @@
   flex-direction: column;
   gap: 16px;
   padding: 24px;
-  box-shadow: 0 18px 40px -28px rgba(27, 36, 48, 0.7);
+  box-shadow: var(--sombra-flutuante);
 }
 
 /* Anúncio pago: faixa amarela no topo e papel de sinalização. */
@@ -271,7 +271,7 @@
 .ad-detail-sobretitulo {
   margin: 0 0 -10px;
   color: var(--cinza-texto);
-  font-size: 12px;
+  font-size: var(--texto-xs);
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -290,7 +290,7 @@
 .ad-detail-meta {
   margin: -8px 0 0;
   color: var(--cinza-texto);
-  font-size: 13.5px;
+  font-size: var(--texto-md);
 }
 
 .ad-detail-preco-linha {
@@ -302,7 +302,7 @@
 
 .ad-detail-preco {
   margin: 0;
-  font-size: 42px;
+  font-size: var(--texto-6xl);
   font-weight: 800;
   font-variation-settings: 'wdth' 80;
   letter-spacing: -1px;
@@ -311,7 +311,7 @@
 
 .ad-detail-preco-linha span {
   color: var(--cinza-texto);
-  font-size: 14px;
+  font-size: var(--texto-md);
   font-weight: 600;
 }
 
@@ -324,7 +324,7 @@
 .ad-detail-rotulo,
 .ad-detail-quantidade label,
 .ad-detail-campo {
-  font-size: 14px;
+  font-size: var(--texto-md);
   font-weight: 700;
 }
 
@@ -344,7 +344,7 @@
 .ad-detail-quantidade label span {
   display: block;
   color: var(--cinza-texto);
-  font-size: 12.5px;
+  font-size: var(--texto-sm);
   font-weight: 500;
 }
 
@@ -353,7 +353,7 @@
   align-items: center;
   overflow: hidden;
   border: 1.5px solid var(--prumo);
-  border-radius: 8px;
+  border-radius: var(--raio);
 }
 
 .ad-detail-passo button {
@@ -363,7 +363,7 @@
   color: var(--grafite);
   background: var(--concreto-claro);
   cursor: pointer;
-  font-size: 20px;
+  font-size: var(--texto-2xl);
   font-weight: 700;
 }
 
@@ -382,7 +382,7 @@
   border: 0;
   color: var(--grafite);
   background: #fff;
-  font-size: 17px;
+  font-size: var(--texto-xl);
   font-weight: 800;
   text-align: center;
   -moz-appearance: textfield;
@@ -407,7 +407,7 @@
   min-height: 56px;
   padding: 8px 12px;
   border: 1.5px solid var(--prumo);
-  border-radius: 8px;
+  border-radius: var(--raio);
   color: var(--grafite);
   background: #fff;
   cursor: pointer;
@@ -425,12 +425,12 @@
 }
 
 .ad-detail-recebimento strong {
-  font-size: 14.5px;
+  font-size: var(--texto-base);
 }
 
 .ad-detail-recebimento span {
   color: var(--cinza-texto);
-  font-size: 12.5px;
+  font-size: var(--texto-sm);
 }
 
 .ad-detail-campo {
@@ -443,20 +443,20 @@
   min-height: 46px;
   padding: 0 12px;
   border: 1.5px solid var(--prumo);
-  border-radius: 8px;
+  border-radius: var(--raio);
   color: var(--grafite);
   background: var(--cinza-fundo-input);
-  font-size: 14.5px;
+  font-size: var(--texto-base);
 }
 
 .ad-detail-sem-endereco {
   margin: 0;
   padding: 12px 14px;
   border: 1px solid var(--azul-suave-borda);
-  border-radius: 8px;
+  border-radius: var(--raio);
   color: var(--azul-escuro);
   background: var(--azul-suave-bg);
-  font-size: 13.5px;
+  font-size: var(--texto-md);
   font-weight: 600;
 }
 
@@ -472,12 +472,12 @@
   margin: 0;
   padding-top: 14px;
   border-top: 1px dashed var(--prumo);
-  font-size: 15px;
+  font-size: var(--texto-base);
   font-weight: 700;
 }
 
 .ad-detail-total strong {
-  font-size: 24px;
+  font-size: var(--texto-3xl);
   font-weight: 800;
 }
 
@@ -488,11 +488,11 @@
 .ad-detail-comprar {
   min-height: 52px;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--raio);
   color: #fff;
   background: var(--grafite);
   cursor: pointer;
-  font-size: 16px;
+  font-size: var(--texto-lg);
   font-weight: 800;
 }
 
@@ -508,7 +508,7 @@
 .ad-detail-duvida {
   align-self: center;
   color: var(--grafite);
-  font-size: 14px;
+  font-size: var(--texto-md);
   font-weight: 700;
   text-underline-offset: 3px;
 }
@@ -516,7 +516,7 @@
 .ad-detail-indisponivel {
   margin: 0;
   color: var(--cinza-texto-forte);
-  font-size: 14.5px;
+  font-size: var(--texto-base);
   line-height: 1.5;
 }
 
@@ -543,7 +543,7 @@
   left: 0;
   width: 18px;
   height: 18px;
-  border-radius: 4px;
+  border-radius: var(--raio-xs);
   background:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
     center / 100% no-repeat,
@@ -551,12 +551,12 @@
 }
 
 .ad-detail-protecoes strong {
-  font-size: 14px;
+  font-size: var(--texto-md);
 }
 
 .ad-detail-protecoes span {
   color: var(--cinza-texto-forte);
-  font-size: 13.5px;
+  font-size: var(--texto-md);
   line-height: 1.45;
 }
 
@@ -625,7 +625,7 @@
   gap: 8px;
   margin: 0;
   color: var(--sinal-texto);
-  font-size: 14px;
+  font-size: var(--texto-md);
   font-weight: 700;
 }
 
@@ -638,7 +638,7 @@
 .ad-detail-outros {
   margin-top: 40px;
   padding: 20px 20px 22px;
-  border-radius: 12px;
+  border-radius: var(--raio-lg);
   color: #fff;
   background: var(--grafite);
 }
@@ -654,7 +654,7 @@
 .ad-detail-outros h2 {
   margin: 0;
   color: var(--sinal-amarelo);
-  font-size: 15px;
+  font-size: var(--texto-base);
   font-weight: 800;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -663,7 +663,7 @@
 .ad-detail-outros header p {
   margin: 0;
   color: var(--cinza-acinzentado-1);
-  font-size: 13.5px;
+  font-size: var(--texto-md);
 }
 
 .ad-detail-outros ul {
@@ -677,7 +677,7 @@
 
 .ad-detail-outros li {
   overflow: hidden;
-  border-radius: 10px;
+  border-radius: var(--raio-lg);
   background: var(--sinal-papel);
 }
 
@@ -725,13 +725,13 @@
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   line-clamp: 2;
-  font-size: 15px;
+  font-size: var(--texto-base);
   font-weight: 700;
   line-height: 1.25;
 }
 
 .ad-detail-outros-preco {
-  font-size: 19px;
+  font-size: var(--texto-2xl);
   font-weight: 800;
 }
 
@@ -796,7 +796,7 @@
   }
 
   .ad-detail-preco {
-    font-size: 34px;
+    font-size: var(--texto-5xl);
   }
 
   .ad-detail-ficha-lista div:nth-child(even) {

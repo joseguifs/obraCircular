@@ -17,7 +17,7 @@
   display: block;
   margin-bottom: 8px;
   color: var(--azul);
-  font-size: 11px;
+  font-size: var(--texto-2xs);
   font-weight: 800;
   letter-spacing: 0;
 }
@@ -25,7 +25,7 @@
 .meus-anuncios-cabecalho h1 {
   margin: 0 0 8px;
   font-family: var(--fonte-titulo);
-  font-size: 40px;
+  font-size: var(--texto-6xl);
   font-weight: 600;
   letter-spacing: -1.2px;
   line-height: 1.08;
@@ -34,7 +34,7 @@
 .meus-anuncios-cabecalho p {
   margin: 0;
   color: var(--cinza-texto);
-  font-size: 15px;
+  font-size: var(--texto-base);
   line-height: 1.55;
 }
 
@@ -43,10 +43,10 @@
   align-items: center;
   height: 44px;
   padding: 0 20px;
-  border-radius: 8px;
+  border-radius: var(--raio);
   background: var(--azul);
   color: #fff;
-  font-size: 14px;
+  font-size: var(--texto-md);
   font-weight: 700;
   text-decoration: none;
 }
@@ -65,7 +65,7 @@
   min-height: 38px;
   padding: 0 16px;
   border: 1.5px solid var(--prumo);
-  border-radius: 10px;
+  border-radius: var(--raio-lg);
   color: var(--cinza-texto-forte);
   background: #fff;
   box-shadow: none;
@@ -110,7 +110,7 @@
 
 .meus-anuncios-item {
   border: 1px solid var(--cinza-borda);
-  border-radius: 10px;
+  border-radius: var(--raio-lg);
   background: #fff;
   overflow: hidden;
 }
@@ -130,11 +130,11 @@
   place-items: center;
   width: 112px;
   height: 88px;
-  border-radius: 8px;
-  background: #eef1f4;
+  border-radius: var(--raio);
+  background: var(--neutro-fundo);
   overflow: hidden;
   color: var(--cinza-texto);
-  font-size: 12px;
+  font-size: var(--texto-xs);
   font-weight: 600;
 }
 
@@ -146,14 +146,14 @@
 
 .meus-anuncios-corpo h2 {
   margin: 0 0 4px;
-  font-size: 17px;
+  font-size: var(--texto-xl);
   font-weight: 700;
 }
 
 .meus-anuncios-tempo {
   margin: 0 0 10px;
   color: var(--cinza-texto);
-  font-size: 13px;
+  font-size: var(--texto-sm);
 }
 
 .meus-anuncios-rodape {
@@ -161,11 +161,11 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 14px;
-  font-size: 14px;
+  font-size: var(--texto-md);
 }
 
 .meus-anuncios-rodape strong {
-  font-size: 16px;
+  font-size: var(--texto-lg);
 }
 
 .meus-anuncios-rodape span {
@@ -174,24 +174,24 @@
 
 .meus-anuncios-status {
   padding: 4px 10px;
-  border-radius: 10px;
-  font-size: 12px;
+  border-radius: var(--raio-lg);
+  font-size: var(--texto-xs);
   font-weight: 700;
 }
 
 .meus-anuncios-status--ativo {
-  background: #e3f4ea;
-  color: #1d6b3a;
+  background: var(--sucesso-fundo);
+  color: var(--sucesso-texto);
 }
 
 .meus-anuncios-status--esgotado {
-  background: #fdf0d9;
-  color: #8a5a00;
+  background: var(--alerta-fundo);
+  color: var(--alerta-texto);
 }
 
 .meus-anuncios-status--encerrado {
-  background: #ececec;
-  color: #555;
+  background: var(--neutro-fundo);
+  color: var(--cinza-texto);
 }
 
 .meus-anuncios-destaque {
@@ -207,8 +207,22 @@
 .meus-anuncios-destaque p {
   margin: 0;
   color: var(--cinza-texto);
-  font-size: 13.5px;
+  font-size: var(--texto-md);
   line-height: 1.45;
+}
+
+/* Na lista, a oferta se repete em cada anúncio: o botão fica discreto e o amarelo
+   de sinalização fica reservado para o destaque ativo, que é o que importa ler. */
+.meus-anuncios-destaque:not(.meus-anuncios-destaque--ativo) .destaque-abrir {
+  min-height: 34px;
+  padding: 0 12px;
+  border-width: 1px;
+  background: #fff;
+  font-weight: 700;
+}
+
+.meus-anuncios-destaque:not(.meus-anuncios-destaque--ativo) .destaque-abrir:hover {
+  background: var(--sinal-papel);
 }
 
 .meus-anuncios-destaque--ativo {

@@ -19,7 +19,7 @@
   background: transparent;
   cursor: pointer;
   font: inherit;
-  font-size: 13.5px;
+  font-size: var(--texto-md);
   font-weight: 700;
 }
 
@@ -79,9 +79,9 @@
 }
 
 .recuperacao-icone-erro {
-  border-color: #f3c6bd;
+  border-color: var(--erro-borda);
   color: var(--vermelho);
-  background: #fdecea;
+  background: var(--erro-fundo);
 }
 
 .login-esqueci {
@@ -91,7 +91,7 @@
   background: transparent;
   cursor: pointer;
   font: inherit;
-  font-size: 13.5px;
+  font-size: var(--texto-md);
   font-weight: 800;
 }
 
