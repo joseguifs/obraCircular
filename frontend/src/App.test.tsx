@@ -44,18 +44,24 @@ function respostaListaVazia() {
   return respostaJson({ items: [], total: 0, offset: 0, limit: 100 })
 }
 
-it('abre o login pela raiz sem depender da API', async () => {
+it('mostra a apresentação na raiz para visitantes, mesmo sem a API', async () => {
   window.history.replaceState({}, '', '/')
   const fetchMock = vi.fn().mockRejectedValue(new Error('API indisponível'))
   vi.stubGlobal('fetch', fetchMock)
+  const user = userEvent.setup()
 
   renderAplicacao()
 
+  expect(
+    screen.getByRole('heading', { level: 1, name: 'A sobra da sua obra é o material de outra.' }),
+  ).toBeInTheDocument()
+  expect(await screen.findByText(/Não foi possível carregar os anúncios agora/)).toBeInTheDocument()
+  expect(window.location.pathname).toBe('/')
+
+  await user.click(screen.getAllByRole('link', { name: 'Entrar' })[0])
+
   expect(await screen.findByRole('heading', { name: 'Entrar' })).toBeInTheDocument()
-  expect(screen.getByLabelText('E-mail')).toBeInTheDocument()
-  expect(screen.getByLabelText('Senha')).toBeInTheDocument()
   expect(window.location.pathname).toBe('/login')
-  expect(fetchMock).not.toHaveBeenCalled()
 })
 
 it('redireciona para a home após o login e permite encerrar a sessão', async () => {

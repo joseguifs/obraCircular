@@ -18,6 +18,7 @@ import type { Sessao } from '../features/autenticacao/types'
 import { useAuth } from '../features/autenticacao/useAuth'
 import { EnderecosPage } from '../features/enderecos/EnderecosPage'
 import { HomePage } from '../features/home/HomePage'
+import { LandingPage } from '../features/landing/LandingPage'
 import { ContaMercadoPagoPage } from '../features/pagamentos/ContaMercadoPagoPage'
 import { ContestacaoPage } from '../features/pagamentos/ContestacaoPage'
 import { ContestacaoTestePage } from '../features/pagamentos/ContestacaoTestePage'
@@ -51,12 +52,14 @@ export function AppRouter() {
           <Route path="/esqueci-senha" element={<EsqueciSenhaRoute />} />
         </Route>
 
+        {/* Visitantes veem a apresentação; quem já entrou vai direto para a home. */}
+        <Route path="/" element={<RaizRoute />} />
+
         {/* Fora do PublicOnlyRoute: o link do e-mail deve abrir mesmo com uma sessão ativa. */}
         <Route path="/redefinir-senha" element={<RedefinirSenhaRoute />} />
 
         <Route element={<ProtectedRoute />}>
           <Route element={<MarketplaceLayout />}>
-            <Route index element={<Navigate to="/home" replace />} />
             <Route path="/home" element={<HomePage />} />
             <Route path="/perfil" element={<PerfilPage />} />
             <Route path="/perfil/enderecos" element={<EnderecosPage />} />
@@ -91,6 +94,11 @@ export function AppRouter() {
       </Routes>
     </>
   )
+}
+
+function RaizRoute() {
+  const { sessao } = useAuth()
+  return sessao ? <Navigate to="/home" replace /> : <LandingPage />
 }
 
 function LoginRoute() {
@@ -154,11 +162,12 @@ function AtualizarTitulo() {
   const { pathname } = useLocation()
 
   useEffect(() => {
-    if (pathname === '/login') document.title = 'Entrar | Obra Circular'
+    if (pathname === '/') document.title = 'Obra Circular | Compra e venda de sobras de obra'
+    else if (pathname === '/login') document.title = 'Entrar | Obra Circular'
     else if (pathname === '/cadastro') document.title = 'Crie sua conta | Obra Circular'
     else if (pathname === '/esqueci-senha') document.title = 'Recuperar senha | Obra Circular'
     else if (pathname === '/redefinir-senha') document.title = 'Redefinir senha | Obra Circular'
-    else if (pathname === '/home' || pathname === '/') document.title = 'Início | Obra Circular'
+    else if (pathname === '/home') document.title = 'Início | Obra Circular'
     else if (pathname === '/perfil') document.title = 'Meu perfil | Obra Circular'
     else if (pathname === '/perfil/enderecos') document.title = 'Meus endereços | Obra Circular'
     else if (pathname === '/admin') document.title = 'Administração | Obra Circular'
