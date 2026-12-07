@@ -2,7 +2,7 @@
   width: min(100%, 1040px);
   margin: 0 auto;
   padding: 48px 0 20px;
-  font-family: Arial, sans-serif;
+  font-family: var(--fonte-corpo);
 }
 
 .publish-heading {
@@ -14,7 +14,7 @@
 .published-card h1 {
   margin: 12px 0;
   color: var(--azul-marinho);
-  font-family: Arial, sans-serif;
+  font-family: var(--fonte-corpo);
   font-size: clamp(38px, 5vw, 55px);
   font-weight: 600;
   letter-spacing: -1.4px;
@@ -35,11 +35,12 @@
   margin: 0 0 24px;
   padding: 7px 10px;
   border: 0;
-  color: var(--azul-escuro);
+  color: var(--planta);
   background: transparent;
   cursor: pointer;
-  font-size: 16px;
-  font-weight: 800;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
 }
 
 .publish-form {
@@ -51,9 +52,9 @@
   max-width: 720px;
   padding: clamp(24px, 4vw, 38px);
   border: 1px solid var(--azul-suave-borda);
-  border-radius: 22px;
+  border-radius: 10px;
   background: var(--azul-suave-bg);
-  box-shadow: 0 14px 36px rgba(12, 30, 54, 0.06);
+  box-shadow: 0 14px 36px rgba(27, 36, 48, 0.06);
 }
 
 .publish-payment-gate h2 {
@@ -76,7 +77,7 @@
   margin-bottom: 18px;
   padding: 14px 16px;
   border: 1px solid #a7d7bc;
-  border-radius: 12px;
+  border-radius: 8px;
   color: #17663a;
   background: #eaf8ef;
   font-size: 13px;
@@ -84,11 +85,10 @@
 }
 
 .publish-card {
-  padding: clamp(24px, 4vw, 38px);
-  border: 1px solid var(--cinza-borda);
-  border-radius: 22px;
-  background: rgba(255, 255, 255, 0.96);
-  box-shadow: 0 14px 36px rgba(12, 30, 54, 0.06);
+  padding: clamp(22px, 4vw, 34px);
+  border: 1px solid var(--prumo);
+  border-radius: 8px;
+  background: #fff;
 }
 
 .section-heading {
@@ -112,7 +112,7 @@
 
 .section-heading h2 {
   margin: 0;
-  font-family: Arial, sans-serif;
+  font-family: var(--fonte-corpo);
   font-size: 27px;
 }
 
@@ -142,7 +142,7 @@
   min-height: 52px;
   padding: 13px 15px;
   border: 1px solid var(--cinza-borda);
-  border-radius: 11px;
+  border-radius: 8px;
   color: var(--azul-marinho);
   background: var(--cinza-fundo-input);
 }
@@ -157,7 +157,7 @@
 .publish-field textarea:focus {
   border-color: var(--azul);
   outline: 0;
-  box-shadow: 0 0 0 3px rgba(47, 127, 212, 0.12);
+  box-shadow: 0 0 0 3px rgba(30, 79, 160, 0.12);
 }
 
 .publish-field small,
@@ -191,7 +191,7 @@
   gap: 12px;
   padding: 18px;
   border: 1px dashed var(--azul-claro);
-  border-radius: 14px;
+  border-radius: 10px;
   color: var(--azul-escuro);
   background: var(--azul-suave-bg);
   cursor: pointer;
@@ -211,26 +211,87 @@
   font-weight: 600;
 }
 
-.image-previews {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 12px;
-  margin-top: 18px;
+/* Orientação do formato: moldura 4:3 desenhada no tamanho real da proporção. */
+.foto-orientacao {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: -6px 0 16px;
 }
 
+.foto-orientacao-moldura {
+  display: grid;
+  width: 72px;
+  aspect-ratio: 4 / 3;
+  flex: none;
+  place-items: center;
+  border: 2px solid var(--grafite);
+  border-radius: 4px;
+  color: var(--grafite);
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--cinza-fundo-input) 0 6px,
+    var(--cinza-linha) 6px 7px
+  );
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.foto-orientacao p {
+  max-width: 72ch;
+  margin: 0;
+  color: var(--cinza-texto);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.foto-orientacao .foto-orientacao-titulo {
+  margin-bottom: 2px;
+  color: var(--grafite);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.image-previews {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 16px 12px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Mesmo formato 4:3 da página inicial e do anúncio: o vendedor vê o recorte final. */
 .image-previews figure {
   position: relative;
-  aspect-ratio: 1;
+  aspect-ratio: 4 / 3;
   margin: 0;
   overflow: hidden;
-  border-radius: 12px;
+  border-radius: 8px;
   background: var(--cinza-linha);
 }
 
 .image-previews img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.image-preview-medida {
+  margin: 6px 0 0;
+  color: var(--cinza-texto);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.image-preview-aviso {
+  margin: 4px 0 0;
+  padding-left: 8px;
+  border-left: 3px solid #d08a00;
+  color: #6b4700;
+  font-size: 12px;
+  line-height: 1.4;
 }
 
 .image-previews figcaption {
@@ -240,7 +301,7 @@
   padding: 4px 7px;
   border-radius: 6px;
   color: #fff;
-  background: rgba(12, 30, 54, 0.86);
+  background: rgba(27, 36, 48, 0.86);
   font-size: 10px;
   font-weight: 800;
 }
@@ -257,7 +318,7 @@
   border-radius: 50%;
   place-items: center;
   color: #fff;
-  background: rgba(12, 30, 54, 0.86);
+  background: rgba(27, 36, 48, 0.86);
   cursor: pointer;
   font-size: 20px;
 }
@@ -274,7 +335,7 @@
   gap: 12px;
   padding: 16px;
   border: 1px solid var(--cinza-borda);
-  border-radius: 12px;
+  border-radius: 8px;
   background: var(--cinza-fundo-input);
   cursor: pointer;
 }
@@ -305,13 +366,13 @@
   display: grid;
   margin-top: 20px;
   padding: 22px;
-  border-radius: 14px;
+  border-radius: 10px;
   background: var(--fundo-pagina);
 }
 
 .address-form h3 {
   margin: 0 0 18px;
-  font-family: Arial, sans-serif;
+  font-family: var(--fonte-corpo);
   font-size: 22px;
 }
 
@@ -323,21 +384,30 @@
 .publish-button,
 .published-actions a {
   display: inline-flex;
-  min-height: 48px;
+  min-height: 46px;
   align-items: center;
   justify-content: center;
+  gap: 8px;
   padding: 0 20px;
-  border: 1px solid var(--cinza-borda);
-  border-radius: 11px;
-  color: var(--azul-marinho);
+  border: 1.5px solid var(--prumo);
+  border-radius: 8px;
+  color: var(--grafite);
   background: #fff;
   cursor: pointer;
-  font-weight: 800;
+  font-size: 14.5px;
+  font-weight: 700;
   text-decoration: none;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.secondary-button:hover:not(:disabled),
+.published-actions a:hover {
+  border-color: var(--grafite);
 }
 
 .publish-actions {
   display: flex;
+  flex-wrap: wrap;
   justify-content: flex-end;
   gap: 12px;
 }
@@ -345,22 +415,28 @@
 .publish-button,
 .published-actions .published-primary {
   min-width: 190px;
-  border-color: var(--azul-marinho);
+  border-color: var(--planta);
   color: #fff;
-  background: var(--azul-marinho);
+  background: var(--planta);
+}
+
+.publish-button:hover:not(:disabled),
+.published-actions .published-primary:hover {
+  border-color: var(--planta-escuro);
+  background: var(--planta-escuro);
 }
 
 .publish-button:disabled,
 .secondary-button:disabled {
   cursor: wait;
-  opacity: 0.65;
+  opacity: 0.6;
 }
 
 .publish-alert {
   margin-bottom: 18px;
   padding: 14px 16px;
   border: 1px solid #f3c6bd;
-  border-radius: 12px;
+  border-radius: 8px;
   color: var(--vermelho);
   background: #fdecea;
   font-size: 13px;
@@ -377,16 +453,16 @@
   display: grid;
   min-height: calc(100vh - 165px);
   place-items: center;
-  font-family: Arial, sans-serif;
+  font-family: var(--fonte-corpo);
 }
 
 .published-card {
   width: min(100%, 680px);
   padding: clamp(32px, 7vw, 64px);
   border: 1px solid var(--cinza-borda);
-  border-radius: 24px;
+  border-radius: 10px;
   background: #fff;
-  box-shadow: 0 24px 60px rgba(12, 30, 54, 0.1);
+  box-shadow: 0 24px 60px rgba(27, 36, 48, 0.1);
   text-align: center;
 }
 
@@ -395,6 +471,42 @@
 }
 
 .published-card code {
+  overflow-wrap: anywhere;
+}
+
+/* Fotos aceitas fora do padrão 4:3: orientação, não erro. */
+.published-avisos {
+  margin: 24px 0 0;
+  padding: 16px 18px;
+  border-left: 4px solid #d08a00;
+  border-radius: 6px;
+  background: #fff8e6;
+  text-align: left;
+}
+
+.published-card .published-avisos h2 {
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.published-card .published-avisos p {
+  margin: 0 0 8px;
+  color: var(--cinza-texto-forte);
+  font-size: 14px;
+}
+
+.published-avisos ul {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding-left: 18px;
+  color: #5c3d00;
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+.published-avisos strong {
   overflow-wrap: anywhere;
 }
 
@@ -430,7 +542,15 @@
   }
 
   .image-previews {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .foto-orientacao {
+    align-items: flex-start;
+  }
+
+  .foto-orientacao-moldura {
+    width: 56px;
   }
 
   .publish-actions,

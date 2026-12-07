@@ -6,6 +6,7 @@ from fastapi import APIRouter, File, Query, Response, UploadFile, status
 from app.api.dependencies import CurrentUser, DatabaseSession
 from app.schemas.anuncio import (
     AnuncioCreate,
+    AnuncioDetalheResponse,
     AnuncioFilters,
     AnuncioListResponse,
     AnuncioResponse,
@@ -18,6 +19,8 @@ from app.schemas.anuncio_pergunta import (
     AnuncioPerguntaListResponse,
     AnuncioPerguntaResponse,
     AnuncioRespostaCreate,
+    PerguntaUsuarioFilters,
+    PerguntaUsuarioListResponse,
 )
 from app.services.anuncio import AnuncioService
 from app.services.anuncio_imagem import AnuncioImagemService
@@ -25,6 +28,7 @@ from app.services.anuncio_pergunta import AnuncioPerguntaService
 
 router = APIRouter(prefix="/ads", tags=["anúncios"])
 user_router = APIRouter(prefix="/users", tags=["anúncios"])
+minhas_perguntas_router = APIRouter(prefix="/users/me/questions", tags=["anúncios"])
 
 
 @router.post(
@@ -143,12 +147,11 @@ async def listar_meus_anuncios(
 
 @router.get(
     "/{anuncio_id}",
-    response_model=AnuncioResponse,
+    response_model=AnuncioDetalheResponse,
     summary="Consulta um anúncio",
 )
-async def buscar_anuncio(anuncio_id: UUID, session: DatabaseSession) -> AnuncioResponse:
-    anuncio = await AnuncioService(session).buscar(anuncio_id)
-    return AnuncioResponse.model_validate(anuncio)
+async def buscar_anuncio(anuncio_id: UUID, session: DatabaseSession) -> AnuncioDetalheResponse:
+    return await AnuncioService(session).buscar_detalhe(anuncio_id)
 
 
 @router.patch(
@@ -191,3 +194,16 @@ async def listar_anuncios_do_vendedor(
     filtros: Annotated[AnuncioFilters, Query()],
 ) -> AnuncioListResponse:
     return await AnuncioService(session).listar(filtros, vendedor_id=vendedor_id)
+
+
+@minhas_perguntas_router.get(
+    "",
+    response_model=PerguntaUsuarioListResponse,
+    summary="Lista as perguntas feitas pelo usuário ou recebidas nos anúncios dele",
+)
+async def listar_minhas_perguntas(
+    session: DatabaseSession,
+    usuario: CurrentUser,
+    filtros: Annotated[PerguntaUsuarioFilters, Query()],
+) -> PerguntaUsuarioListResponse:
+    return await AnuncioPerguntaService(session).listar_do_usuario(usuario.id, filtros)

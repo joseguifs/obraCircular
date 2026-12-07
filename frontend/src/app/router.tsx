@@ -18,6 +18,7 @@ import type { Sessao } from '../features/autenticacao/types'
 import { useAuth } from '../features/autenticacao/useAuth'
 import { EnderecosPage } from '../features/enderecos/EnderecosPage'
 import { HomePage } from '../features/home/HomePage'
+import { LandingPage } from '../features/landing/LandingPage'
 import { ContaMercadoPagoPage } from '../features/pagamentos/ContaMercadoPagoPage'
 import { ContestacaoPage } from '../features/pagamentos/ContestacaoPage'
 import { ContestacaoTestePage } from '../features/pagamentos/ContestacaoTestePage'
@@ -25,12 +26,20 @@ import { PagamentoRetornoPage } from '../features/pagamentos/PagamentoRetornoPag
 import { PedidosPage } from '../features/pagamentos/PedidosPage'
 import { VendasPage } from '../features/pagamentos/VendasPage'
 import { NotFoundPage } from '../features/not-found/NotFoundPage'
+import { MinhasPerguntasPage } from '../features/perguntas/MinhasPerguntasPage'
 import { CadastroUsuarioPage } from '../features/usuarios/CadastroUsuarioPage'
+import type { Usuario } from '../features/usuarios/types'
 import { PerfilPage } from '../features/usuarios/PerfilPage'
 import { MarketplaceLayout } from '../layouts/MarketplaceLayout'
 import { AdminRoute } from '../routes/AdminRoute'
 import { ProtectedRoute } from '../routes/ProtectedRoute'
 import { PublicOnlyRoute } from '../routes/PublicOnlyRoute'
+
+/** Estado de navegação aceito pela rota /login. */
+interface EstadoLogin {
+  origem?: string
+  emailCadastrado?: string
+}
 
 export function AppRouter() {
   return (
@@ -43,12 +52,14 @@ export function AppRouter() {
           <Route path="/esqueci-senha" element={<EsqueciSenhaRoute />} />
         </Route>
 
+        {/* Visitantes veem a apresentação; quem já entrou vai direto para a home. */}
+        <Route path="/" element={<RaizRoute />} />
+
         {/* Fora do PublicOnlyRoute: o link do e-mail deve abrir mesmo com uma sessão ativa. */}
         <Route path="/redefinir-senha" element={<RedefinirSenhaRoute />} />
 
         <Route element={<ProtectedRoute />}>
           <Route element={<MarketplaceLayout />}>
-            <Route index element={<Navigate to="/home" replace />} />
             <Route path="/home" element={<HomePage />} />
             <Route path="/perfil" element={<PerfilPage />} />
             <Route path="/perfil/enderecos" element={<EnderecosPage />} />
@@ -63,6 +74,7 @@ export function AppRouter() {
             <Route path="/anuncios/meus" element={<MeusAnunciosPage />} />
             <Route path="/anuncios/:anuncioId/publicado" element={<AnuncioPublicadoPage />} />
             <Route path="/anuncios/:anuncioId" element={<AnuncioDetalhePage />} />
+            <Route path="/perguntas" element={<MinhasPerguntasPage />} />
             <Route path="/categorias" element={<Navigate to="/admin/categorias" replace />} />
 
             <Route element={<AdminRoute />}>
@@ -84,11 +96,16 @@ export function AppRouter() {
   )
 }
 
+function RaizRoute() {
+  const { sessao } = useAuth()
+  return sessao ? <Navigate to="/home" replace /> : <LandingPage />
+}
+
 function LoginRoute() {
   const { iniciarSessao } = useAuth()
   const navegar = useNavigate()
   const localizacao = useLocation()
-  const estado = localizacao.state as { origem?: string } | null
+  const estado = localizacao.state as EstadoLogin | null
 
   function concluirLogin(sessao: Sessao) {
     iniciarSessao(sessao)
@@ -97,6 +114,12 @@ function LoginRoute() {
 
   return (
     <LoginPage
+      emailInicial={estado?.emailCadastrado}
+      aviso={
+        estado?.emailCadastrado
+          ? 'Conta criada com sucesso! Entre com seu e-mail e senha para continuar.'
+          : undefined
+      }
       aoAutenticar={concluirLogin}
       aoCadastrar={() => navegar('/cadastro')}
       aoRecuperarSenha={() => navegar('/esqueci-senha')}
@@ -106,7 +129,16 @@ function LoginRoute() {
 
 function CadastroRoute() {
   const navegar = useNavigate()
-  return <CadastroUsuarioPage aoEntrar={() => navegar('/login')} />
+
+  function concluirCadastro(usuario: Usuario) {
+    const estado: EstadoLogin = { emailCadastrado: usuario.email }
+    // replace: voltar no navegador não deve reabrir o formulário já enviado.
+    navegar('/login', { replace: true, state: estado })
+  }
+
+  return (
+    <CadastroUsuarioPage aoEntrar={() => navegar('/login')} aoCadastrar={concluirCadastro} />
+  )
 }
 
 function EsqueciSenhaRoute() {
@@ -130,11 +162,12 @@ function AtualizarTitulo() {
   const { pathname } = useLocation()
 
   useEffect(() => {
-    if (pathname === '/login') document.title = 'Entrar | Obra Circular'
+    if (pathname === '/') document.title = 'Obra Circular | Compra e venda de sobras de obra'
+    else if (pathname === '/login') document.title = 'Entrar | Obra Circular'
     else if (pathname === '/cadastro') document.title = 'Crie sua conta | Obra Circular'
     else if (pathname === '/esqueci-senha') document.title = 'Recuperar senha | Obra Circular'
     else if (pathname === '/redefinir-senha') document.title = 'Redefinir senha | Obra Circular'
-    else if (pathname === '/home' || pathname === '/') document.title = 'Início | Obra Circular'
+    else if (pathname === '/home') document.title = 'Início | Obra Circular'
     else if (pathname === '/perfil') document.title = 'Meu perfil | Obra Circular'
     else if (pathname === '/perfil/enderecos') document.title = 'Meus endereços | Obra Circular'
     else if (pathname === '/admin') document.title = 'Administração | Obra Circular'
@@ -148,6 +181,7 @@ function AtualizarTitulo() {
     else if (pathname === '/pagamento/retorno') document.title = 'Pagamento | Obra Circular'
     else if (pathname === '/pedidos') document.title = 'Meus pedidos | Obra Circular'
     else if (pathname === '/vendas') document.title = 'Minhas vendas | Obra Circular'
+    else if (pathname === '/perguntas') document.title = 'Perguntas | Obra Circular'
     else if (pathname === '/testes/contestacao') document.title = 'Testar contestação | Obra Circular'
     else if (/^\/pedidos\/[^/]+\/contestacoes$/.test(pathname)) document.title = 'Contestação do pedido | Obra Circular'
     else if (pathname.startsWith('/pedidos/')) document.title = 'Pedido | Obra Circular'

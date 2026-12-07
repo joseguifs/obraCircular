@@ -23,6 +23,7 @@ const usuarioComum: UsuarioAdmin = {
 const anuncio: AnuncioAdmin = {
   id: 'd3b9f2e8-9c65-4e5a-9d3b-3b2c7d8b2a03',
   titulo: 'Tijolos baianos',
+  descricao: 'Sobra de obra em bom estado',
   preco: '120.00',
   quantidade: 10,
   status: 'ATIVO',
@@ -225,6 +226,44 @@ describe('Administração', () => {
     expect(String(url)).toMatch(`/admin/ads/${anuncio.id}`)
     expect(init.method).toBe('DELETE')
     expect(await screen.findByText('Nenhum anúncio encontrado.')).toBeInTheDocument()
+  })
+
+  it('ajusta os dados do anúncio enviando só os campos alterados', async () => {
+    const categorias = {
+      items: [
+        { id: anuncio.categoria_id, nome: 'Alvenaria', descricao: null, status: 'ATIVA' },
+        { id: 'f5dbfbfa-be87-4f7c-bf5d-5d4e9fad4c05', nome: 'Tijolos', descricao: null, status: 'ATIVA' },
+      ],
+      total: 2,
+      offset: 0,
+      limit: 100,
+    }
+    const atualizado = { ...anuncio, titulo: 'Tijolos baianos 9 furos', preco: '99.90' }
+    const fetchMock = vi.fn((url: string, init?: RequestInit) => {
+      if (String(url).includes('/categories')) return Promise.resolve(resposta(categorias))
+      if (init?.method === 'PATCH') return Promise.resolve(resposta(atualizado))
+      return Promise.resolve(lista([fetchMock.mock.calls.some(([, i]) => i?.method === 'PATCH') ? atualizado : anuncio]))
+    })
+    vi.stubGlobal('fetch', fetchMock)
+    const usuario = userEvent.setup()
+
+    renderEm('/admin/anuncios')
+    await usuario.click(await screen.findByRole('button', { name: 'Editar Tijolos baianos' }))
+
+    const formulario = screen.getByRole('form', { name: 'Editar Tijolos baianos' })
+    const titulo = within(formulario).getByLabelText('Título')
+    await usuario.clear(titulo)
+    await usuario.type(titulo, 'Tijolos baianos 9 furos')
+    const preco = within(formulario).getByLabelText('Preço (R$)')
+    await usuario.clear(preco)
+    await usuario.type(preco, '99,90')
+    await usuario.click(within(formulario).getByRole('button', { name: 'Salvar alterações' }))
+
+    expect(await screen.findByRole('status')).toHaveTextContent('Anúncio atualizado.')
+    const [url, init] = fetchMock.mock.calls.find(([, i]) => i?.method === 'PATCH')!
+    expect(String(url)).toMatch(`/admin/ads/${anuncio.id}`)
+    expect(JSON.parse(String(init!.body))).toEqual({ titulo: 'Tijolos baianos 9 furos', preco: '99.90' })
+    expect(await screen.findByText('Tijolos baianos 9 furos')).toBeInTheDocument()
   })
 
   it('envia a busca de anúncios como filtro', async () => {

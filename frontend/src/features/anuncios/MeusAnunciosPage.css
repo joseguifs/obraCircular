@@ -19,8 +19,7 @@
   color: var(--azul);
   font-size: 11px;
   font-weight: 800;
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
+  letter-spacing: 0;
 }
 
 .meus-anuncios-cabecalho h1 {
@@ -44,7 +43,7 @@
   align-items: center;
   height: 44px;
   padding: 0 20px;
-  border-radius: 12px;
+  border-radius: 8px;
   background: var(--azul);
   color: #fff;
   font-size: 14px;
@@ -59,6 +58,48 @@
   margin-bottom: 22px;
 }
 
+/* Fora da lateral da Home o filtro fica sobre o fundo concreto da página;
+   a caixa branca com borda dá contraste para o hover e para a seleção. */
+.meus-anuncios-filtros .home-filtro {
+  width: auto;
+  min-height: 38px;
+  padding: 0 16px;
+  border: 1.5px solid var(--prumo);
+  border-radius: 10px;
+  color: var(--cinza-texto-forte);
+  background: #fff;
+  box-shadow: none;
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.meus-anuncios-filtros .home-filtro:hover {
+  border-color: var(--grafite);
+  color: var(--grafite);
+  background: var(--concreto-claro);
+}
+
+.meus-anuncios-filtros .home-filtro:focus-visible {
+  outline: 2px solid var(--azul);
+  outline-offset: 2px;
+}
+
+.meus-anuncios-filtros .home-filtro[aria-pressed='true'] {
+  border-color: var(--grafite);
+  color: #fff;
+  background: var(--grafite);
+  box-shadow: none;
+  font-weight: 700;
+}
+
+.meus-anuncios-filtros .home-filtro[aria-pressed='true']:hover {
+  background: var(--grafite-suave);
+}
+
 .meus-anuncios-lista {
   display: grid;
   gap: 12px;
@@ -69,7 +110,7 @@
 
 .meus-anuncios-item {
   border: 1px solid var(--cinza-borda);
-  border-radius: 16px;
+  border-radius: 10px;
   background: #fff;
   overflow: hidden;
 }
@@ -89,7 +130,7 @@
   place-items: center;
   width: 112px;
   height: 88px;
-  border-radius: 12px;
+  border-radius: 8px;
   background: #eef1f4;
   overflow: hidden;
   color: var(--cinza-texto);
@@ -133,7 +174,7 @@
 
 .meus-anuncios-status {
   padding: 4px 10px;
-  border-radius: 999px;
+  border-radius: 10px;
   font-size: 12px;
   font-weight: 700;
 }
@@ -151,6 +192,38 @@
 .meus-anuncios-status--encerrado {
   background: #ececec;
   color: #555;
+}
+
+.meus-anuncios-destaque {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding: 12px 14px;
+  border-top: 1px dashed var(--cinza-borda);
+}
+
+.meus-anuncios-destaque p {
+  margin: 0;
+  color: var(--cinza-texto);
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+.meus-anuncios-destaque--ativo {
+  border-top: 0;
+  background: var(--sinal-fita) top / 100% 5px no-repeat, var(--sinal-papel);
+  padding-top: 17px;
+}
+
+.meus-anuncios-destaque--ativo p {
+  color: var(--sinal-texto);
+  font-weight: 700;
+}
+
+.meus-anuncios-destaque-painel {
+  padding: 0 14px 14px;
 }
 
 @media (max-width: 560px) {

@@ -46,6 +46,7 @@ export interface UsuarioAdmin extends Usuario {
 export interface AnuncioAdmin {
   id: string
   titulo: string
+  descricao: string
   preco: string
   quantidade: number
   status: AnuncioStatus
@@ -59,6 +60,15 @@ export interface AnuncioAdmin {
   atualizado_em: string
   encerrado_em: string | null
   deletado_em: string | null
+}
+
+/** Campos que a moderação pode corrigir; só os alterados são enviados. */
+export interface AjusteAnuncioAdmin {
+  titulo?: string
+  descricao?: string
+  categoria_id?: string
+  preco?: string
+  quantidade?: number
 }
 
 export type ListaUsuariosAdmin = ListResponse<UsuarioAdmin>
