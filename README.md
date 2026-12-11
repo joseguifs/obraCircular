@@ -3,6 +3,14 @@
 Marketplace para compra e venda de materiais de construção. O projeto está organizado
 como um monorepo com uma API FastAPI, banco PostgreSQL e frontend React com TypeScript.
 
+## Links
+
+- **Página do projeto:** <https://joseguifs.github.io/obraCircular/>
+- **Aplicativo mobile (Android):** [baixar o APK](https://drive.google.com/file/d/1LYGWa1uAYz-9IPsOZuqiKwt2jFQVFgMP/view?usp=sharing)
+
+Para instalar o APK, abra o link no celular Android, baixe o arquivo e permita a
+instalação de apps de fontes desconhecidas quando o sistema pedir.
+
 ## Tecnologias do projeto
 
 ### Backend
